@@ -60,6 +60,25 @@ function installBaseSecurity(app) {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
+  // Allow the storefront (and local dev) to call the API with cookies + CSRF header
+  const allowedOrigins = new Set([
+    config.frontendUrl,
+    'http://localhost:8000',
+    'http://127.0.0.1:8000'
+  ]);
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-CSRF-Token, Accept');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+      res.setHeader('Vary', 'Origin');
+      if (req.method === 'OPTIONS') return res.status(204).end();
+    }
+    next();
+  });
+
   app.use(helmet({
     contentSecurityPolicy: false, // Set explicitly per page via CSP meta tags
     crossOriginEmbedderPolicy: false,
