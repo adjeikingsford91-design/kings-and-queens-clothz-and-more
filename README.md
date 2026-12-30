@@ -31,6 +31,12 @@ For best results (and to avoid any browser file restrictions), serve the folder:
 - Store name/contact: edit `STORE` in `app.js` and the header/footer in `index.html`
 - Colors/branding: edit CSS variables at the top of `styles.css`
 
-## Deploy
-You can deploy this static site on Netlify, Vercel (static), GitHub Pages, or any web host.
+## Deploy (GitHub Pages)
+After pushing to GitHub:
+1. Open the repo **Settings → Pages**
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**
+3. Choose branch **main** and folder **/ (root)**, then **Save**
+4. Your site will be live at https://adjeikingsford91-design.github.io/kings-and-queens-clothz-and-more/
+
+You can also deploy this static site on Netlify, Vercel (static), or any web host.
 For real payments you should also deploy a small backend endpoint for verification/webhooks.
