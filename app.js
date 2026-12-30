@@ -1,0 +1,1354 @@
+﻿/**
+ * KINGS AND QUEENS CLOTHZ AND MORE - Storefront Script
+ * ----------------------------------------------------
+ * Professional dress shop (Ghana) with cart + Mobile Money checkout.
+ *
+ * PAYMENT SETUP:
+ * 1) Set PAYSTACK_PUBLIC_KEY to your Paystack public key (pk_test_... or pk_live_...)
+ * 2) Enable Mobile Money (GHS) in your Paystack dashboard
+ * 3) For production, verify transactions on a backend/webhook before fulfilling orders
+ */
+(function () {
+  'use strict';
+
+  // ===========================
+  // CONFIG
+  // ===========================
+  var STORE = {
+    name: 'Kings and Queens Clothz and More',
+    currency: 'GHS',
+    phone: '+233501234567',
+    phoneDisplay: '+233 50 123 4567',
+    email: 'hello@kingsandqueensclothz.com',
+    location: 'Accra, Ghana',
+    whatsapp: 'https://wa.me/233501234567'
+  };
+
+  // Add your Paystack public key to enable real Mobile Money checkout.
+  // Leave empty to use demo checkout mode (no real charge).
+  var PAYSTACK_PUBLIC_KEY = '';
+
+  var DELIVERY_FEES = {
+    pickup: 0,
+    'Greater Accra': 30,
+    'Ashanti': 50,
+    'Western': 60,
+    'Central': 55,
+    'Eastern': 55,
+    'Volta': 65,
+    'Northern': 80,
+    'Upper East': 90,
+    'Upper West': 90,
+    'Bono': 70,
+    'Bono East': 75,
+    'Ahafo': 75,
+    'Savannah': 85,
+    'North East': 90,
+    'Oti': 75,
+    'Western North': 70,
+    'default': 60
+  };
+
+  // ===========================
+  // PRODUCTS
+  // ===========================
+  var PRODUCTS = [
+    {
+      id: 'ad-001',
+      name: 'Ama Wrap Dress',
+      category: 'casual',
+      price: 320,
+      badge: 'Bestseller',
+      badgeClass: '',
+      colors: [
+        { name: 'Terracotta', value: '#b86a4f' },
+        { name: 'Olive', value: '#7a7a5a' },
+        { name: 'Navy', value: '#2f3a4a' }
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      image: 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1200&auto=format&fit=crop',
+      description: 'A flattering wrap silhouette with a soft waist tie and an easy drape. Perfect for brunch, outings, and everyday elegance.'
+    },
+    {
+      id: 'ad-002',
+      name: 'Kesi Midi Dress',
+      category: 'work',
+      price: 380,
+      badge: 'New',
+      badgeClass: 'badge-accent',
+      colors: [
+        { name: 'Cream', value: '#e7dccd' },
+        { name: 'Black', value: '#2a2a2a' }
+      ],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      image: 'https://images.unsplash.com/photo-1612336307429-8a898d10e223?q=80&w=1200&auto=format&fit=crop',
+      description: 'Clean lines and a polished midi length make this a workday favourite. Structured yet comfortable for all-day wear.'
+    },
+    {
+      id: 'ad-003',
+      name: 'Serwaa Evening Dress',
+      category: 'evening',
+      price: 520,
+      badge: 'Elegant',
+      badgeClass: '',
+      colors: [
+        { name: 'Wine', value: '#6d2e3a' },
+        { name: 'Emerald', value: '#2f5e4e' }
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200&auto=format&fit=crop',
+      description: 'A graceful evening piece with a refined finish. Designed to turn heads at dinners, weddings, and special celebrations.'
+    },
+    {
+      id: 'ad-004',
+      name: 'Efua Maxi Dress',
+      category: 'maxi',
+      price: 450,
+      badge: 'Popular',
+      badgeClass: '',
+      colors: [
+        { name: 'Sand', value: '#d8c4a8' },
+        { name: 'Rust', value: '#a65a3a' }
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1200&auto=format&fit=crop',
+      description: 'Flowy, feminine, and effortless. This maxi dress gives you comfort and movement with a beautifully elevated look.'
+    },
+    {
+      id: 'ad-005',
+      name: 'Naa Shirt Dress',
+      category: 'work',
+      price: 350,
+      badge: '',
+      badgeClass: '',
+      colors: [
+        { name: 'Sky', value: '#9fb3c8' },
+        { name: 'White', value: '#efebe6' }
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=1200&auto=format&fit=crop',
+      description: 'A smart shirt dress with a relaxed tailored feel. Easy to style for the office or a polished weekend look.'
+    },
+    {
+      id: 'ad-006',
+      name: 'Akua Bodycon Dress',
+      category: 'evening',
+      price: 340,
+      badge: 'Hot',
+      badgeClass: 'badge-accent',
+      colors: [
+        { name: 'Black', value: '#222222' },
+        { name: 'Chocolate', value: '#5a3e2f' }
+      ],
+      sizes: ['XS', 'S', 'M', 'L'],
+      image: 'https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=1200&auto=format&fit=crop',
+      description: 'A sleek, confidence-boosting silhouette with a smooth fit. Ideal for date nights and evening plans.'
+    },
+    {
+      id: 'ad-007',
+      name: 'Yaa Summer Midi',
+      category: 'casual',
+      price: 290,
+      badge: 'Value',
+      badgeClass: '',
+      colors: [
+        { name: 'Peach', value: '#e3b8a4' },
+        { name: 'Lilac', value: '#c7bfd6' }
+      ],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop',
+      description: 'Light, breezy, and easy to wear. The kind of dress you will reach for on warm Accra days.'
+    },
+    {
+      id: 'ad-008',
+      name: 'Maame Satin Maxi',
+      category: 'maxi',
+      price: 480,
+      badge: 'Luxe',
+      badgeClass: '',
+      colors: [
+        { name: 'Champagne', value: '#d9c7ad' },
+        { name: 'Forest', value: '#3f5a4a' }
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop',
+      description: 'A satin-finish maxi with a soft glow and beautiful movement. A premium pick for occasions that matter.'
+    }
+  ];
+
+  // ===========================
+  // STATE
+  // ===========================
+  var cart = loadCart();
+  var activeCategory = 'all';
+  var activeSearch = '';
+  var activeSort = 'featured';
+  var currentProduct = null;
+  var selectedSize = null;
+  var selectedColor = null;
+  var selectedQty = 1;
+  var lastFocusBeforeModal = null;
+
+  // ===========================
+  // HELPERS
+  // ===========================
+  function formatMoney(amount) {
+    var n = Number(amount) || 0;
+    return STORE.currency + ' ' + n.toFixed(2);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function uid() {
+    return 'AD' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function qs(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+
+  function qsa(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  function getProductById(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    }
+    return null;
+  }
+
+  function getCartCount() {
+    var total = 0;
+    for (var i = 0; i < cart.length; i++) total += cart[i].qty;
+    return total;
+  }
+
+  function getCartSubtotal() {
+    var total = 0;
+    for (var i = 0; i < cart.length; i++) total += cart[i].price * cart[i].qty;
+    return total;
+  }
+
+  function getDeliveryFee(region, method) {
+    if (method === 'pickup') return 0;
+    if (!region) return 0;
+    if (Object.prototype.hasOwnProperty.call(DELIVERY_FEES, region)) {
+      return DELIVERY_FEES[region];
+    }
+    return DELIVERY_FEES['default'];
+  }
+
+  function getCustomerFormData() {
+    return {
+      name: ($('custName').value || '').trim(),
+      phone: ($('custPhone').value || '').trim(),
+      email: ($('custEmail').value || '').trim(),
+      deliveryMethod: $('deliveryMethod').value,
+      region: $('custRegion').value,
+      address: ($('custAddress').value || '').trim(),
+      note: ($('custNote').value || '').trim(),
+      momoNetwork: (qs('input[name="momoNetwork"]:checked') || {}).value || 'mtn'
+    };
+  }
+
+  function getOrderTotal() {
+    var data = getCustomerFormData();
+    var subtotal = getCartSubtotal();
+    var delivery = getDeliveryFee(data.region, data.deliveryMethod);
+    return { subtotal: subtotal, delivery: delivery, total: subtotal + delivery };
+  }
+
+  function normalizePhone(phone) {
+    var p = String(phone || '').replace(/[^\d+]/g, '');
+    // Convert local Ghana format 0XXXXXXXXX to +233XXXXXXXXX
+    if (/^0\d{9}$/.test(p)) {
+      return '+233' + p.slice(1);
+    }
+    if (/^233\d{9}$/.test(p)) {
+      return '+' + p;
+    }
+    return p;
+  }
+
+  function isValidGhanaPhone(phone) {
+    var p = normalizePhone(phone);
+    return /^\+233\d{9}$/.test(p);
+  }
+
+  function isValidEmail(email) {
+    if (!email) return true; // optional
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function networkLabel(value) {
+    var map = {
+      mtn: 'MTN MoMo',
+      telecel: 'Telecel Cash',
+      airteltigo: 'AirtelTigo Money'
+    };
+    return map[value] || 'Mobile Money';
+  }
+
+  function scrollToShop() {
+    var shop = $('shop');
+    if (shop) shop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ===========================
+  // STORAGE
+  // ===========================
+  function loadCart() {
+    try {
+      var raw = localStorage.getItem('kq_cart') || localStorage.getItem('adora_cart');
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (item) {
+        return item && item.productId && item.size && item.qty;
+      }).map(function (item) {
+        return {
+          productId: item.productId,
+          name: item.name,
+          price: Number(item.price) || 0,
+          image: item.image || '',
+          size: item.size,
+          color: item.color || 'Default',
+          colorValue: item.colorValue || '#cccccc',
+          qty: Math.max(1, Math.min(10, parseInt(item.qty, 10) || 1))
+        };
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem('kq_cart', JSON.stringify(cart));
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
+  function saveOrder(order) {
+    try {
+      var raw = localStorage.getItem('kq_orders') || localStorage.getItem('adora_orders');
+      var orders = [];
+      if (raw) {
+        orders = JSON.parse(raw);
+        if (!Array.isArray(orders)) orders = [];
+      }
+      orders.unshift(order);
+      // keep last 20 orders
+      if (orders.length > 20) orders = orders.slice(0, 20);
+      localStorage.setItem('kq_orders', JSON.stringify(orders));
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  // ===========================
+  // RENDERING
+  // ===========================
+  function renderProducts() {
+    var grid = $('productsGrid');
+    var noResults = $('noResults');
+    if (!grid) return;
+
+    var items = PRODUCTS.slice();
+
+    // filter by category
+    if (activeCategory && activeCategory !== 'all') {
+      items = items.filter(function (p) { return p.category === activeCategory; });
+    }
+
+    // filter by search
+    if (activeSearch) {
+      var q = activeSearch.toLowerCase();
+      items = items.filter(function (p) {
+        var hay = (p.name + ' ' + p.category + ' ' + p.description + ' ' + (p.colors || []).map(function(c){return c.name;}).join(' ')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+
+    // sort
+    if (activeSort === 'price-low') {
+      items.sort(function (a, b) { return a.price - b.price; });
+    } else if (activeSort === 'price-high') {
+      items.sort(function (a, b) { return b.price - a.price; });
+    } else if (activeSort === 'name') {
+      items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    }
+    // featured = default order
+
+    if (items.length === 0) {
+      grid.innerHTML = '';
+      if (noResults) noResults.hidden = false;
+      return;
+    }
+    if (noResults) noResults.hidden = true;
+
+    grid.innerHTML = items.map(function (p) {
+      var badgeHtml = p.badge
+        ? '<span class="product-badge ' + escapeHtml(p.badgeClass || '') + '">' + escapeHtml(p.badge) + '</span>'
+        : '';
+      var colorsHtml = (p.colors || []).slice(0, 4).map(function (c) {
+        return '<span class="product-color-dot" style="background:' + escapeHtml(c.value) + '" title="' + escapeHtml(c.name) + '"></span>';
+      }).join('');
+
+      return '' +
+        '<article class="product-card" data-product-id="' + escapeHtml(p.id) + '" tabindex="0" role="button" aria-label="View ' + escapeHtml(p.name) + '">' +
+          '<div class="product-media">' +
+            badgeHtml +
+            '<button class="product-wish" type="button" aria-label="Save ' + escapeHtml(p.name) + '" data-wish-id="' + escapeHtml(p.id) + '">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>' +
+            '</button>' +
+            '<img class="product-img" src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />' +
+            '<button class="product-quick-add" type="button" data-quick-add="' + escapeHtml(p.id) + '">Quick view</button>' +
+          '</div>' +
+          '<div class="product-info">' +
+            '<span class="product-category">' + escapeHtml(p.category) + '</span>' +
+            '<h3 class="product-name">' + escapeHtml(p.name) + '</h3>' +
+            '<div class="product-price-row">' +
+              '<span class="product-price">' + formatMoney(p.price) + '</span>' +
+            '</div>' +
+            '<div class="product-colors" aria-label="Available colors">' + colorsHtml + '</div>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function renderCart() {
+    var container = $('cartItems');
+    var countEl = $('cartCount');
+    var subtotalEl = $('cartSubtotal');
+    var totalEl = $('cartTotal');
+    var deliveryEl = $('cartDelivery');
+    var checkoutBtn = $('checkoutBtn');
+
+    var count = getCartCount();
+    var subtotal = getCartSubtotal();
+
+    if (countEl) countEl.textContent = String(count);
+    if (subtotalEl) subtotalEl.textContent = formatMoney(subtotal);
+    if (totalEl) totalEl.textContent = formatMoney(subtotal);
+    if (deliveryEl) deliveryEl.textContent = 'Calculated at checkout';
+    if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+
+    if (!container) return;
+
+    if (cart.length === 0) {
+      container.innerHTML =
+        '<div class="cart-empty">' +
+          '<div class="cart-empty-icon">' +
+            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg>' +
+          '</div>' +
+          '<h3 class="cart-empty-title">Your bag is empty</h3>' +
+          '<p class="cart-empty-text">Discover something beautiful and add it to your bag.</p>' +
+          '<button class="btn btn-primary" type="button" id="emptyCartShop">Start shopping</button>' +
+        '</div>';
+
+      var emptyBtn = $('emptyCartShop');
+      if (emptyBtn) {
+        emptyBtn.addEventListener('click', function () {
+          closeCart();
+          scrollToShop();
+        });
+      }
+      return;
+    }
+
+    container.innerHTML = cart.map(function (item, index) {
+      return '' +
+        '<div class="cart-item">' +
+          '<img class="cart-item-img" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.name) + '" />' +
+          '<div class="cart-item-info">' +
+            '<div class="cart-item-top">' +
+              '<div>' +
+                '<h3 class="cart-item-name">' + escapeHtml(item.name) + '</h3>' +
+              '</div>' +
+              '<button class="cart-item-remove" type="button" aria-label="Remove ' + escapeHtml(item.name) + '" data-remove-index="' + index + '">' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+              '</button>' +
+            '</div>' +
+            '<p class="cart-item-meta">Size: ' + escapeHtml(item.size) + ' / Color: ' + escapeHtml(item.color) + '</p>' +
+            '<div class="cart-item-bottom">' +
+              '<div class="cart-qty" aria-label="Quantity controls">' +
+                '<button class="cart-qty-btn" type="button" data-cart-dec="' + index + '" aria-label="Decrease quantity">−</button>' +
+                '<span class="cart-qty-num">' + item.qty + '</span>' +
+                '<button class="cart-qty-btn" type="button" data-cart-inc="' + index + '" aria-label="Increase quantity">+</button>' +
+              '</div>' +
+              '<span class="cart-item-price">' + formatMoney(item.price * item.qty) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderCheckoutSummary() {
+    var itemsEl = $('summaryItems');
+    var subtotalEl = $('summarySubtotal');
+    var deliveryEl = $('summaryDelivery');
+    var totalEl = $('summaryTotal');
+    var payBtnAmount = $('payBtnAmount');
+
+    var totals = getOrderTotal();
+
+    if (subtotalEl) subtotalEl.textContent = formatMoney(totals.subtotal);
+    if (deliveryEl) deliveryEl.textContent = totals.delivery === 0 ? (getCustomerFormData().deliveryMethod === 'pickup' ? 'Free' : formatMoney(0)) : formatMoney(totals.delivery);
+    if (totalEl) totalEl.textContent = formatMoney(totals.total);
+    if (payBtnAmount) payBtnAmount.textContent = formatMoney(totals.total);
+
+    if (!itemsEl) return;
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<p style="font-size:14px;color:#6a625c;">Your bag is empty.</p>';
+      return;
+    }
+
+    itemsEl.innerHTML = cart.map(function (item) {
+      return '' +
+        '<div class="summary-item">' +
+          '<img class="summary-item-img" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.name) + '" />' +
+          '<div>' +
+            '<p class="summary-item-name">' + escapeHtml(item.name) + '</p>' +
+            '<p class="summary-item-meta">' + escapeHtml(item.size) + ' / ' + escapeHtml(item.color) + ' &middot; Qty ' + item.qty + '</p>' +
+          '</div>' +
+          '<div class="summary-item-price">' + formatMoney(item.price * item.qty) + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  // ===========================
+  // PRODUCT MODAL
+  // ===========================
+  function openProductModal(productId) {
+    var product = getProductById(productId);
+    if (!product) return;
+
+    currentProduct = product;
+    selectedSize = null;
+    selectedColor = product.colors && product.colors.length ? product.colors[0] : { name: 'Default', value: '#cccccc' };
+    selectedQty = 1;
+
+    $('productModalImage').src = product.image;
+    $('productModalImage').alt = product.name;
+    $('productModalCategory').textContent = product.category;
+    $('productModalTitle').textContent = product.name;
+    $('productModalPrice').textContent = formatMoney(product.price);
+    $('productModalDesc').textContent = product.description;
+    $('productModalNote').textContent = '';
+    $('productModalNote').className = 'product-modal-note';
+    $('qtyInput').value = '1';
+
+    renderSizeOptions(product);
+    renderColorOptions(product);
+    updateSelectedLabels();
+
+    openModal('productModal');
+  }
+
+  function renderSizeOptions(product) {
+    var container = $('sizeOptions');
+    container.innerHTML = (product.sizes || []).map(function (size) {
+      return '<button type="button" class="size-btn" data-size="' + escapeHtml(size) + '">' + escapeHtml(size) + '</button>';
+    }).join('');
+  }
+
+  function renderColorOptions(product) {
+    var container = $('colorOptions');
+    var colors = product.colors || [];
+    container.innerHTML = colors.map(function (color, index) {
+      var selected = index === 0 ? ' selected' : '';
+      var lightClass = isLightColor(color.value) ? ' is-light' : '';
+      return '<button type="button" class="color-btn' + lightClass + selected + '" data-color-index="' + index + '" aria-label="' + escapeHtml(color.name) + '" title="' + escapeHtml(color.name) + '" style="background:' + escapeHtml(color.value) + ';"></button>';
+    }).join('');
+  }
+
+  function isLightColor(hex) {
+    if (!hex) return false;
+    var c = hex.replace('#', '');
+    if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+    if (c.length !== 6) return false;
+    var r = parseInt(c.substr(0,2), 16);
+    var g = parseInt(c.substr(2,2), 16);
+    var b = parseInt(c.substr(4,2), 16);
+    var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    return yiq > 210;
+  }
+
+  function updateSelectedLabels() {
+    $('selectedSizeLabel').textContent = selectedSize ? 'Selected: ' + selectedSize : 'Select a size';
+    $('selectedColorLabel').textContent = selectedColor ? selectedColor.name : '';
+  }
+
+  function selectSize(size) {
+    selectedSize = size;
+    qsa('.size-btn', $('sizeOptions')).forEach(function (btn) {
+      btn.classList.toggle('selected', btn.getAttribute('data-size') === size);
+    });
+    updateSelectedLabels();
+    $('productModalNote').textContent = '';
+    $('productModalNote').className = 'product-modal-note';
+  }
+
+  function selectColor(index) {
+    if (!currentProduct || !currentProduct.colors) return;
+    selectedColor = currentProduct.colors[index];
+    qsa('.color-btn', $('colorOptions')).forEach(function (btn) {
+      btn.classList.toggle('selected', Number(btn.getAttribute('data-color-index')) === index);
+    });
+    updateSelectedLabels();
+  }
+
+  function setQty(val) {
+    var n = parseInt(val, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > 10) n = 10;
+    selectedQty = n;
+    $('qtyInput').value = String(n);
+  }
+
+  // ===========================
+  // CART OPERATIONS
+  // ===========================
+  function addToCart(product, size, color, qty) {
+    var existingIndex = -1;
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].productId === product.id && cart[i].size === size && cart[i].color === color.name) {
+        existingIndex = i;
+        break;
+      }
+    }
+
+    if (existingIndex > -1) {
+      cart[existingIndex].qty = Math.min(10, cart[existingIndex].qty + qty);
+    } else {
+      cart.push({
+        productId: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        size: size,
+        color: color.name,
+        colorValue: color.value,
+        qty: qty
+      });
+    }
+
+    saveCart();
+    renderCart();
+  }
+
+  function updateCartQty(index, delta) {
+    if (!cart[index]) return;
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) {
+      cart.splice(index, 1);
+    } else if (cart[index].qty > 10) {
+      cart[index].qty = 10;
+    }
+    saveCart();
+    renderCart();
+    renderCheckoutSummary();
+  }
+
+  function removeFromCart(index) {
+    if (!cart[index]) return;
+    cart.splice(index, 1);
+    saveCart();
+    renderCart();
+    renderCheckoutSummary();
+  }
+
+  function clearCart() {
+    cart = [];
+    saveCart();
+    renderCart();
+    renderCheckoutSummary();
+  }
+
+  // ===========================
+  // UI: TOASTS
+  // ===========================
+  function showToast(message, type) {
+    var container = $('toastContainer');
+    if (!container) return;
+    var el = document.createElement('div');
+    el.className = 'toast ' + (type === 'error' ? 'toast-error' : type === 'success' ? 'toast-success' : '');
+    el.textContent = message;
+    container.appendChild(el);
+    setTimeout(function () {
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    }, 3000);
+  }
+
+  // ===========================
+  // MODALS / DRAWER
+  // ===========================
+  function getFocusable(container) {
+    if (!container) return [];
+    return qsa('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', container)
+      .filter(function (el) {
+        return !el.disabled && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden';
+      });
+  }
+
+  function trapFocus(e, container) {
+    if (e.key !== 'Tab') return;
+    var focusable = getFocusable(container);
+    if (focusable.length === 0) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function openModal(id) {
+    var modal = $(id);
+    if (!modal) return;
+    lastFocusBeforeModal = document.activeElement;
+    closeAllModals(false);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    // focus first focusable
+    window.requestAnimationFrame(function () {
+      var focusable = getFocusable(modal);
+      if (focusable.length) focusable[0].focus();
+    });
+  }
+
+  function closeModal(id, restoreFocus) {
+    var modal = $(id);
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    // if no other modals/drawer open, unlock body
+    if (!anyOverlayOpen()) {
+      document.body.classList.remove('modal-open');
+      if (restoreFocus !== false && lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === 'function') {
+        lastFocusBeforeModal.focus();
+        lastFocusBeforeModal = null;
+      }
+    }
+  }
+
+  function closeAllModals(restoreFocus) {
+    ['productModal', 'checkoutModal', 'successModal'].forEach(function (id) {
+      var m = $(id);
+      if (m && m.classList.contains('open')) {
+        m.classList.remove('open');
+        m.setAttribute('aria-hidden', 'true');
+      }
+    });
+    if (!anyOverlayOpen()) {
+      document.body.classList.remove('modal-open');
+      if (restoreFocus !== false && lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === 'function') {
+        lastFocusBeforeModal.focus();
+        lastFocusBeforeModal = null;
+      }
+    }
+  }
+
+  function anyOverlayOpen() {
+    var cartOpen = $('cartDrawer') && $('cartDrawer').classList.contains('open');
+    var modalOpen = ['productModal', 'checkoutModal', 'successModal'].some(function (id) {
+      var m = $(id);
+      return m && m.classList.contains('open');
+    });
+    return cartOpen || modalOpen;
+  }
+
+  function openCart() {
+    var drawer = $('cartDrawer');
+    if (!drawer) return;
+    lastFocusBeforeModal = document.activeElement;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    renderCart();
+    window.requestAnimationFrame(function () {
+      var focusable = getFocusable(drawer);
+      if (focusable.length) focusable[0].focus();
+    });
+  }
+
+  function closeCart(restoreFocus) {
+    var drawer = $('cartDrawer');
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (!anyOverlayOpen()) {
+      document.body.classList.remove('modal-open');
+      if (restoreFocus !== false && lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === 'function') {
+        lastFocusBeforeModal.focus();
+        lastFocusBeforeModal = null;
+      }
+    }
+  }
+
+  // ===========================
+  // CHECKOUT / PAYMENT
+  // ===========================
+  function openCheckout() {
+    if (cart.length === 0) {
+      showToast('Your bag is empty. Add a dress to continue.', 'error');
+      return;
+    }
+    closeCart(false);
+    $('checkoutError').textContent = '';
+    renderCheckoutSummary();
+    openModal('checkoutModal');
+    syncDeliveryFields();
+  }
+
+  function syncDeliveryFields() {
+    var method = $('deliveryMethod').value;
+    var regionField = $('custRegion');
+    var addressField = $('custAddress');
+    var regionLabel = qs('label[for="custRegion"]');
+
+    if (method === 'pickup') {
+      // Pickup: region/address still useful but adjust labels
+      if (regionLabel) regionLabel.textContent = 'Region';
+      addressField.placeholder = 'e.g. Pickup in Accra';
+      // default region to Greater Accra for pickup convenience
+      if (!regionField.value) regionField.value = 'Greater Accra';
+      if (!addressField.value) addressField.value = 'Pickup in Accra';
+    } else {
+      if (regionLabel) regionLabel.textContent = 'Region';
+      addressField.placeholder = 'e.g. East Legon, near A&C Mall';
+      if (addressField.value === 'Pickup in Accra' || addressField.value === 'Pickup at Adora Boutique, Accra') addressField.value = '';
+    }
+    renderCheckoutSummary();
+  }
+
+  function validateCheckout(data) {
+    if (!data.name || data.name.trim().length < 2) return 'Please enter your full name.';
+    if (!data.phone) return 'Please enter your phone number.';
+    if (!isValidGhanaPhone(data.phone)) return 'Please enter a valid Ghana phone number (e.g. 024 123 4567).';
+    if (data.email && !isValidEmail(data.email)) return 'Please enter a valid email address.';
+    if (!data.deliveryMethod) return 'Please select a delivery method.';
+    if (!data.region) return 'Please select your region.';
+    if (data.deliveryMethod === 'pickup' && data.region !== 'Greater Accra') {
+      return 'Pickup is currently available in Accra (Greater Accra) only. Please select Greater Accra or choose delivery.';
+    }
+    if (!data.address || data.address.trim().length < 4) return 'Please enter your delivery address or area.';
+    if (cart.length === 0) return 'Your bag is empty.';
+    return '';
+  }
+
+  function setPayLoading(loading) {
+    var btn = $('payBtn');
+    if (!btn) return;
+    btn.disabled = loading;
+    var label = btn.querySelector('.btn-pay-label');
+    if (label) label.textContent = loading ? 'Processing...' : 'Place order & pay';
+  }
+
+  function generateReference() {
+    return 'KQ-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  }
+
+  function buildOrder(reference, data, totals, paymentStatus, providerResponse) {
+    return {
+      id: reference,
+      createdAt: new Date().toISOString(),
+      status: paymentStatus,
+      currency: STORE.currency,
+      subtotal: totals.subtotal,
+      delivery: totals.delivery,
+      total: totals.total,
+      customer: {
+        name: data.name,
+        phone: normalizePhone(data.phone),
+        email: data.email || '',
+        region: data.region,
+        address: data.address,
+        deliveryMethod: data.deliveryMethod,
+        note: data.note || ''
+      },
+      payment: {
+        method: 'Mobile Money',
+        network: networkLabel(data.momoNetwork),
+        networkCode: data.momoNetwork,
+        reference: reference,
+        provider: PAYSTACK_PUBLIC_KEY ? 'Paystack' : 'Demo',
+        providerResponse: providerResponse || null
+      },
+      items: cart.map(function (item) {
+        return {
+          productId: item.productId,
+          name: item.name,
+          price: item.price,
+          qty: item.qty,
+          size: item.size,
+          color: item.color,
+          lineTotal: item.price * item.qty
+        };
+      })
+    };
+  }
+
+  function handleCheckoutSubmit(e) {
+    e.preventDefault();
+    var data = getCustomerFormData();
+    var err = validateCheckout(data);
+    var errEl = $('checkoutError');
+    if (err) {
+      errEl.textContent = err;
+      showToast(err, 'error');
+      return;
+    }
+    errEl.textContent = '';
+
+    var totals = getOrderTotal();
+    var reference = generateReference();
+
+    // If Paystack key is configured, use Paystack
+    if (PAYSTACK_PUBLIC_KEY && typeof PaystackPop !== 'undefined' && PaystackPop && typeof PaystackPop.setup === 'function') {
+      payWithPaystack(data, totals, reference);
+    } else if (PAYSTACK_PUBLIC_KEY && (typeof PaystackPop === 'undefined' || !PaystackPop)) {
+      errEl.textContent = 'Payment system could not load. Please check your connection and try again.';
+      showToast('Payment system could not load.', 'error');
+    } else {
+      // Demo mode
+      payDemo(data, totals, reference);
+    }
+  }
+
+  function payDemo(data, totals, reference) {
+    setPayLoading(true);
+    // Simulate processing
+    setTimeout(function () {
+      setPayLoading(false);
+      var order = buildOrder(reference, data, totals, 'Paid (Demo)', { demo: true, message: 'Demo payment successful' });
+      saveOrder(order);
+      completeOrder(order);
+    }, 1200);
+  }
+
+  function payWithPaystack(data, totals, reference) {
+    var email = data.email || (normalizePhone(data.phone).replace('+', '') + '@customer.kingsandqueensclothz.com');
+    var amountPesewas = Math.round(totals.total * 100);
+
+    setPayLoading(true);
+
+    try {
+      var handler = PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: email,
+        amount: amountPesewas,
+        currency: 'GHS',
+        ref: reference,
+        channels: ['mobile_money'],
+        metadata: {
+          custom_fields: [
+            { display_name: 'Customer Name', variable_name: 'customer_name', value: data.name },
+            { display_name: 'Phone', variable_name: 'phone', value: normalizePhone(data.phone) },
+            { display_name: 'Delivery Method', variable_name: 'delivery_method', value: data.deliveryMethod },
+            { display_name: 'Region', variable_name: 'region', value: data.region },
+            { display_name: 'Address', variable_name: 'address', value: data.address },
+            { display_name: 'MoMo Network', variable_name: 'momo_network', value: networkLabel(data.momoNetwork) }
+          ],
+          cart_items: cart.map(function (item) {
+            return { name: item.name, size: item.size, color: item.color, qty: item.qty, price: item.price };
+          }),
+          order_note: data.note || ''
+        },
+        callback: function (response) {
+          // IMPORTANT: For production, verify response.reference on your backend before fulfillment.
+          setPayLoading(false);
+          var order = buildOrder(reference, data, totals, 'Paid', {
+            reference: response.reference,
+            status: response.status,
+            trans: response.trans,
+            transaction: response.transaction,
+            message: response.message
+          });
+          saveOrder(order);
+          completeOrder(order);
+        },
+        onClose: function () {
+          setPayLoading(false);
+          showToast('Payment window closed. You can try again when ready.', 'error');
+        }
+      });
+      handler.openIframe();
+    } catch (err) {
+      setPayLoading(false);
+      $('checkoutError').textContent = 'Could not start payment. Please try again.';
+      showToast('Could not start payment. Please try again.', 'error');
+      console.error('Paystack error:', err);
+    }
+  }
+
+  function completeOrder(order) {
+    clearCart();
+    closeModal('checkoutModal', false);
+    closeCart(false);
+
+    // Reset checkout form (but keep it friendly)
+    $('checkoutForm').reset();
+    $('deliveryMethod').value = 'delivery';
+    $('checkoutError').textContent = '';
+    renderCheckoutSummary();
+
+    // Fill success modal
+    $('successOrderId').textContent = order.id;
+    $('successAmount').textContent = formatMoney(order.total);
+    $('successMethod').textContent = order.payment.network + ' (Mobile Money)';
+
+    var msg = 'Your payment was successful and your order has been received.';
+    if (order.payment.provider === 'Demo') {
+      msg = 'Your demo order has been placed successfully. To accept real Mobile Money payments, add your Paystack public key in app.js.';
+    }
+    $('successMessage').textContent = msg;
+
+    openModal('successModal');
+    showToast('Order placed successfully!', 'success');
+  }
+
+  // ===========================
+  // EVENTS
+  // ===========================
+  function bindEvents() {
+    // Footer year
+    var yearEl = $('footerYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Mobile nav
+    var mobileToggle = $('mobileNavToggle');
+    var mainNav = $('mainNav');
+    if (mobileToggle && mainNav) {
+      mobileToggle.addEventListener('click', function () {
+        var isOpen = mainNav.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      });
+
+      // Close nav when clicking a link
+      qsa('a.nav-link', mainNav).forEach(function (link) {
+        link.addEventListener('click', function () {
+          mainNav.classList.remove('open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileToggle.setAttribute('aria-label', 'Open menu');
+        });
+      });
+
+      // Close nav on outside click
+      document.addEventListener('click', function (e) {
+        if (!mainNav.classList.contains('open')) return;
+        if (mainNav.contains(e.target) || mobileToggle.contains(e.target)) return;
+        mainNav.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'Open menu');
+      });
+    }
+
+    // Search toggle
+    var searchToggle = $('searchToggle');
+    var searchPanel = $('searchPanel');
+    var searchInput = $('searchInput');
+    var closeSearch = $('closeSearch');
+
+    function openSearch() {
+      if (!searchPanel) return;
+      searchPanel.classList.add('open');
+      searchPanel.setAttribute('aria-hidden', 'false');
+      if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+      if (searchInput) searchInput.focus();
+    }
+    function closeSearchPanel() {
+      if (!searchPanel) return;
+      searchPanel.classList.remove('open');
+      searchPanel.setAttribute('aria-hidden', 'true');
+      if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (searchToggle) {
+      searchToggle.addEventListener('click', function () {
+        if (searchPanel && searchPanel.classList.contains('open')) closeSearchPanel();
+        else openSearch();
+      });
+    }
+    if (closeSearch) {
+      closeSearch.addEventListener('click', function () {
+        closeSearchPanel();
+      });
+    }
+    if (searchInput) {
+      searchInput.addEventListener('input', function (e) {
+        activeSearch = (e.target.value || '').trim();
+        renderProducts();
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeSearchPanel();
+          if (searchToggle) searchToggle.focus();
+        }
+      });
+    }
+
+    // Category filters
+    var filterWrap = $('categoryFilters');
+    if (filterWrap) {
+      filterWrap.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-category]');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-category') || 'all';
+        qsa('.pill', filterWrap).forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-category') === activeCategory);
+        });
+        renderProducts();
+      });
+    }
+
+    // Footer category links
+    qsa('[data-filter-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var cat = link.getAttribute('data-filter-link') || 'all';
+        activeCategory = cat;
+        var filterWrap2 = $('categoryFilters');
+        if (filterWrap2) {
+          qsa('.pill', filterWrap2).forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-category') === activeCategory);
+          });
+        }
+        renderProducts();
+      });
+    });
+
+    // Sort
+    var sortSelect = $('sortSelect');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function (e) {
+        activeSort = e.target.value;
+        renderProducts();
+      });
+    }
+
+    // Product grid interactions (delegation)
+    var grid = $('productsGrid');
+    if (grid) {
+      grid.addEventListener('click', function (e) {
+        var wishBtn = e.target.closest('[data-wish-id]');
+        if (wishBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          wishBtn.classList.toggle('liked');
+          var liked = wishBtn.classList.contains('liked');
+          wishBtn.setAttribute('aria-label', (liked ? 'Saved ' : 'Save ') + 'item');
+          return;
+        }
+
+        var quickAdd = e.target.closest('[data-quick-add]');
+        if (quickAdd) {
+          e.preventDefault();
+          e.stopPropagation();
+          openProductModal(quickAdd.getAttribute('data-quick-add'));
+          return;
+        }
+
+        var card = e.target.closest('[data-product-id]');
+        if (card) {
+          openProductModal(card.getAttribute('data-product-id'));
+        }
+      });
+
+      // Keyboard support for product cards
+      grid.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var wishBtn = e.target.closest('[data-wish-id]');
+        var quickAdd = e.target.closest('[data-quick-add]');
+        if (wishBtn || quickAdd) return; // let buttons handle themselves
+        var card = e.target.closest('[data-product-id]');
+        if (card) {
+          e.preventDefault();
+          openProductModal(card.getAttribute('data-product-id'));
+        }
+      });
+    }
+
+    // Product modal controls
+    $('productModalClose').addEventListener('click', function () { closeModal('productModal'); });
+    $('productModalBackdrop').addEventListener('click', function () { closeModal('productModal'); });
+
+    $('sizeOptions').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-size]');
+      if (!btn) return;
+      selectSize(btn.getAttribute('data-size'));
+    });
+
+    $('colorOptions').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-color-index]');
+      if (!btn) return;
+      selectColor(Number(btn.getAttribute('data-color-index')));
+    });
+
+    $('qtyDecr').addEventListener('click', function () { setQty(selectedQty - 1); });
+    $('qtyIncr').addEventListener('click', function () { setQty(selectedQty + 1); });
+    $('qtyInput').addEventListener('input', function (e) { setQty(e.target.value); });
+
+    $('addToCartBtn').addEventListener('click', function () {
+      if (!currentProduct) return;
+      if (!selectedSize) {
+        var note = $('productModalNote');
+        note.textContent = 'Please select a size before adding to bag.';
+        note.className = 'product-modal-note';
+        return;
+      }
+      var color = selectedColor || (currentProduct.colors && currentProduct.colors[0]) || { name: 'Default', value: '#ccc' };
+      addToCart(currentProduct, selectedSize, color, selectedQty);
+      closeModal('productModal');
+      showToast(currentProduct.name + ' added to your bag.', 'success');
+      openCart();
+    });
+
+    // Cart drawer
+    $('cartTrigger').addEventListener('click', openCart);
+    $('cartClose').addEventListener('click', function () { closeCart(); });
+    $('cartBackdrop').addEventListener('click', function () { closeCart(); });
+
+    $('cartItems').addEventListener('click', function (e) {
+      var removeBtn = e.target.closest('[data-remove-index]');
+      if (removeBtn) {
+        removeFromCart(Number(removeBtn.getAttribute('data-remove-index')));
+        return;
+      }
+      var dec = e.target.closest('[data-cart-dec]');
+      if (dec) {
+        updateCartQty(Number(dec.getAttribute('data-cart-dec')), -1);
+        return;
+      }
+      var inc = e.target.closest('[data-cart-inc]');
+      if (inc) {
+        updateCartQty(Number(inc.getAttribute('data-cart-inc')), 1);
+        return;
+      }
+    });
+
+    $('checkoutBtn').addEventListener('click', function () {
+      openCheckout();
+    });
+
+    // Checkout modal
+    $('checkoutClose').addEventListener('click', function () { closeModal('checkoutModal'); });
+    $('checkoutBackdrop').addEventListener('click', function () { closeModal('checkoutModal'); });
+
+    $('deliveryMethod').addEventListener('change', syncDeliveryFields);
+    $('custRegion').addEventListener('change', renderCheckoutSummary);
+
+    $('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
+
+    // Success modal
+    $('successClose').addEventListener('click', function () { closeModal('successModal'); });
+    $('successBackdrop').addEventListener('click', function () { closeModal('successModal'); });
+
+    // Contact form (demo handler)
+    var contactForm = $('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = ($('contactName').value || '').trim();
+        var phone = ($('contactPhone').value || '').trim();
+        var message = ($('contactMessage').value || '').trim();
+        var note = $('contactFormNote');
+
+        if (!name || !phone || !message) {
+          note.textContent = 'Please fill in all fields so we can help you.';
+          note.className = 'form-note error';
+          return;
+        }
+
+        // Build a WhatsApp link as a convenient "send"
+        var text = 'Hello Kings and Queens Clothz and More, my name is ' + name + ' (' + phone + '). ' + message;
+        var wa = 'https://wa.me/233501234567?text=' + encodeURIComponent(text);
+
+        note.textContent = 'Thank you! Opening WhatsApp so you can send your message...';
+        note.className = 'form-note';
+
+        // Open WhatsApp in a new tab (user can also just see the message)
+        window.open(wa, '_blank', 'noopener');
+
+        contactForm.reset();
+        setTimeout(function () {
+          note.textContent = '';
+        }, 6000);
+      });
+    }
+
+    // Global escape key handler
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        // Close top-most overlay
+        if ($('successModal').classList.contains('open')) { closeModal('successModal'); return; }
+        if ($('checkoutModal').classList.contains('open')) { closeModal('checkoutModal'); return; }
+        if ($('productModal').classList.contains('open')) { closeModal('productModal'); return; }
+        if ($('cartDrawer').classList.contains('open')) { closeCart(); return; }
+        if (searchPanel && searchPanel.classList.contains('open')) { closeSearchPanel(); return; }
+        if (mainNav && mainNav.classList.contains('open')) {
+          mainNav.classList.remove('open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+        return;
+      }
+
+      // Focus trap for open overlays
+      if ($('successModal').classList.contains('open')) { trapFocus(e, $('successModal')); return; }
+      if ($('checkoutModal').classList.contains('open')) { trapFocus(e, $('checkoutModal')); return; }
+      if ($('productModal').classList.contains('open')) { trapFocus(e, $('productModal')); return; }
+      if ($('cartDrawer').classList.contains('open')) { trapFocus(e, $('cartDrawer')); return; }
+    });
+  }
+
+  // ===========================
+  // INIT
+  // ===========================
+  function init() {
+    renderProducts();
+    renderCart();
+    renderCheckoutSummary();
+    bindEvents();
+
+    // Expose a tiny API for debugging/customization
+    window.KQStore = {
+      getCart: function () { return cart.slice(); },
+      clearCart: clearCart,
+      getOrders: function () {
+        try { return JSON.parse(localStorage.getItem('kq_orders') || localStorage.getItem('adora_orders') || '[]'); } catch (e) { return []; }
+      },
+      config: STORE
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();

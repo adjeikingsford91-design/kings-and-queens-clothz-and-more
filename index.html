@@ -1,0 +1,734 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop elegant dresses in Ghana from Kings and Queens Clothz and More. Pay securely with Mobile Money (MTN MoMo, Telecel Cash, AirtelTigo Money). Fast delivery in Accra and nationwide." />
+  <title>Kings and Queens Clothz and More | Elegant Dresses in Ghana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top announcement bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p><span class="dot"></span>Pay with Mobile Money • Delivery across Ghana</p>
+      <a class="announcement-link" href="#shop">Shop new arrivals</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Kings and Queens Clothz and More home">
+        <span class="brand-mark">KQ</span>
+        <span class="brand-name">Kings &amp; Queens <span class="brand-accent">Clothz</span></span>
+      </a>
+
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search dresses" aria-expanded="false" aria-controls="searchPanel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="cart-trigger" id="cartTrigger" aria-label="Open cart" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2"></path>
+            <path d="M3 8h18l-1 13H4L3 8z"></path>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search panel -->
+    <div class="search-panel" id="searchPanel" aria-hidden="true">
+      <div class="container search-panel-inner">
+        <label class="search-field" for="searchInput">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search for a dress, style, or occasion..." autocomplete="off" />
+        </label>
+        <button class="text-btn" id="closeSearch">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-image"></div>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            Kings and Queens Clothz and More
+          </p>
+          <h1 class="hero-title">Elegance that feels <span class="hero-title-accent">like you.</span></h1>
+          <p class="hero-lead">Discover beautifully crafted dresses for work, weekends, and special occasions. Shop with confidence and pay easily with Mobile Money anywhere in Ghana.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#shop">Shop the collection</a>
+            <a class="btn btn-secondary btn-secondary-light" href="#about">Our story</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <div>
+                <p class="trust-title">MoMo Payments</p>
+                <p class="trust-text">MTN, Telecel, AirtelTigo</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </div>
+              <div>
+                <p class="trust-title">Ghana-wide Delivery</p>
+                <p class="trust-text">Accra & nationwide</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <p class="trust-title">Secure Checkout</p>
+                <p class="trust-text">Safe & verified payments</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1200&auto=format&fit=crop" alt="Woman wearing an elegant dress" class="hero-card-img" loading="eager" fetchpriority="high" />
+            <div class="hero-card-badge">
+              <p class="badge-label">New Collection</p>
+              <p class="badge-title">The Accra Edit</p>
+            </div>
+          </div>
+          <div class="hero-float-note">
+            <p class="float-note-price">From <strong>GHS 280</strong></p>
+            <p class="float-note-text">Quality fabrics, tailored fit</p>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#shop" aria-label="Scroll to shop">
+        <span>Scroll</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- Benefits strip -->
+    <section class="benefits">
+      <div class="container benefits-inner">
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Fast Processing</p>
+            <p class="benefit-text">Orders confirmed quickly</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Fair Prices</p>
+            <p class="benefit-text">Beautiful styles, honest value</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Friendly Support</p>
+            <p class="benefit-text">We're here to help you choose</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <div>
+            <p class="benefit-title">Pickup Available</p>
+            <p class="benefit-text">Pick up in Accra</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop / Catalog -->
+    <section class="shop section" id="shop">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>The Collection</p>
+            <h2 class="section-title">Find your next favorite dress</h2>
+            <p class="section-lead">Curated styles for every occasion. Tap a dress to choose your size and add it to your bag.</p>
+          </div>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="filter-pills" id="categoryFilters" aria-label="Filter by category">
+            <button class="pill active" data-category="all">All</button>
+            <button class="pill" data-category="casual">Casual</button>
+            <button class="pill" data-category="work">Work</button>
+            <button class="pill" data-category="evening">Evening</button>
+            <button class="pill" data-category="maxi">Maxi</button>
+          </div>
+          <div class="shop-toolbar-right">
+            <label class="sort-label" for="sortSelect">Sort by</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Products rendered by JS -->
+        </div>
+        <p class="no-results" id="noResults" hidden>No dresses match your search. Try a different word or clear the filter.</p>
+      </div>
+    </section>
+
+    <!-- MoMo banner -->
+    <section class="momo-banner">
+      <div class="container momo-banner-inner">
+        <div class="momo-banner-copy">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span>Easy checkout</p>
+          <h2 class="momo-banner-title">Pay the way you already do.</h2>
+          <p class="momo-banner-text">We accept Mobile Money so you can check out in seconds. No card needed — just confirm on your phone.</p>
+        </div>
+        <div class="momo-providers">
+          <div class="provider-card">
+            <div class="provider-logo provider-mtn">
+              <span class="provider-logo-text">MTN</span>
+            </div>
+            <p class="provider-name">MTN MoMo</p>
+          </div>
+          <div class="provider-card">
+            <div class="provider-logo provider-telecel">
+              <span class="provider-logo-text">Telecel</span>
+            </div>
+            <p class="provider-name">Telecel Cash</p>
+          </div>
+          <div class="provider-card">
+            <div class="provider-logo provider-at">
+              <span class="provider-logo-text">AT</span>
+            </div>
+            <p class="provider-name">AirtelTigo Money</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about section section-alt" id="about">
+      <div class="container about-inner">
+        <div class="about-media">
+          <div class="about-photo-wrap">
+            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1200&auto=format&fit=crop" alt="Elegant dress on display" class="about-photo" loading="lazy" />
+          </div>
+          <div class="about-experience-badge">
+            <p class="experience-number">100%</p>
+            <p class="experience-label">Made with care</p>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>About Us</p>
+          <h2 class="section-title">Dresses that celebrate you</h2>
+          <p class="about-text">Kings and Queens Clothz and More is a Ghanaian fashion shop in Accra built for people who love to look and feel their best. We hand-pick dresses that blend comfort, quality, and timeless elegance — so you always have something beautiful to wear.</p>
+          <p class="about-text">Whether you're dressing for the office, a weekend outing, or a special celebration, we're here to help you find the perfect fit. And with Mobile Money checkout, shopping is as easy as sending a text.</p>
+          <div class="about-signature">
+            <div class="signature-marks">
+              <span class="signature-mark">Accra, Ghana</span>
+              <span class="signature-divider"></span>
+              <span class="signature-mark">Quality &amp; Style</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="#shop">Browse dresses</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow eyebrow-center"><span class="eyebrow-line"></span><span class="eyebrow-line"></span>Loved by customers</p>
+          <h2 class="section-title">What our customers say</h2>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-quote">"The dress fit perfectly and the fabric is even nicer in person. Paying with MoMo was so easy. I'll definitely order again!"</p>
+            <div class="testimonial-author">
+              <span class="author-avatar">A</span>
+              <div>
+                <p class="author-name">Akosua M.</p>
+                <p class="author-loc">Accra</p>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-quote">"I ordered on Monday and got my dress in Kumasi by Wednesday. Beautiful packaging and great customer service on WhatsApp."</p>
+            <div class="testimonial-author">
+              <span class="author-avatar">E</span>
+              <div>
+                <p class="author-name">Efua O.</p>
+                <p class="author-loc">Kumasi</p>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-quote">"Finally a Ghanaian shop that feels premium. The styles are classy and the prices are fair. My go-to for work dresses now."</p>
+            <div class="testimonial-author">
+              <span class="author-avatar">N</span>
+              <div>
+                <p class="author-name">Naomi A.</p>
+                <p class="author-loc">Tema</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Newsletter -->
+    <section class="contact section section-alt" id="contact">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Get in touch</p>
+          <h2 class="section-title">We're happy to help</h2>
+          <p class="contact-text">Have a question about sizing, delivery, or an order? Reach out and we'll get back to you quickly.</p>
+          <div class="contact-details">
+            <a class="contact-detail" href="tel:+233501234567">
+              <span class="contact-detail-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span>
+                <span class="contact-detail-label">Phone / WhatsApp</span>
+                <span class="contact-detail-value">+233 50 123 4567</span>
+              </span>
+            </a>
+            <a class="contact-detail" href="mailto:hello@kingsandqueensclothz.com">
+              <span class="contact-detail-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              </span>
+              <span>
+                <span class="contact-detail-label">Email</span>
+                <span class="contact-detail-value">hello@kingsandqueensclothz.com</span>
+              </span>
+            </a>
+            <div class="contact-detail">
+              <span class="contact-detail-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span>
+                <span class="contact-detail-label">Location</span>
+                <span class="contact-detail-value">Accra, Ghana (pickup available)</span>
+              </span>
+            </div>
+          </div>
+          <div class="contact-hours">
+            <p class="hours-label">Opening hours</p>
+            <p class="hours-value">Mon – Sat: 9:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3 class="contact-card-title">Send us a message</h3>
+          <p class="contact-card-text">We'll reply within a few hours during business hours.</p>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="contactName">Your name</label>
+              <input type="text" id="contactName" name="name" placeholder="e.g. Ama Serwaa" required />
+            </div>
+            <div class="field">
+              <label for="contactPhone">Phone number</label>
+              <input type="tel" id="contactPhone" name="phone" placeholder="e.g. 050 123 4567" required />
+            </div>
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send message</button>
+            <p class="form-note" id="contactFormNote" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-mark">KQ</span>
+          <span class="brand-name">Kings &amp; Queens <span class="brand-accent">Clothz</span></span>
+        </div>
+        <p class="footer-tagline">Elegant dresses and more for every moment. Proudly serving customers across Ghana.</p>
+        <div class="footer-socials">
+          <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="social-link" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="social-link" href="https://wa.me/233501234567" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <p class="footer-heading">Shop</p>
+        <ul class="footer-links">
+          <li><a href="#shop" data-filter-link="all">All dresses</a></li>
+          <li><a href="#shop" data-filter-link="casual">Casual</a></li>
+          <li><a href="#shop" data-filter-link="work">Work</a></li>
+          <li><a href="#shop" data-filter-link="evening">Evening</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <p class="footer-heading">Company</p>
+        <ul class="footer-links">
+          <li><a href="#about">About us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#shop">New arrivals</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <p class="footer-heading">Payment & Delivery</p>
+        <ul class="footer-links footer-links-plain">
+          <li>MTN MoMo</li>
+          <li>Telecel Cash</li>
+          <li>AirtelTigo Money</li>
+          <li>Delivery across Ghana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; <span id="footerYear"></span> Kings and Queens Clothz and More. All rights reserved.</p>
+      <p class="footer-note">Prices in Ghana Cedis (GHS).</p>
+    </div>
+  </footer>
+  <!-- Product Quick View Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="productModalTitle">
+    <div class="modal-backdrop" id="productModalBackdrop"></div>
+    <div class="modal-panel modal-panel-wide">
+      <button class="modal-close" id="productModalClose" aria-label="Close">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="product-modal-layout">
+        <div class="product-modal-media">
+          <img id="productModalImage" src="" alt="" class="product-modal-img" />
+          <p class="product-modal-category" id="productModalCategory"></p>
+        </div>
+        <div class="product-modal-details">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Kings &amp; Queens Clothz and More</p>
+          <h2 class="product-modal-title" id="productModalTitle"></h2>
+          <p class="product-modal-price" id="productModalPrice"></p>
+          <p class="product-modal-desc" id="productModalDesc"></p>
+
+          <div class="option-group">
+            <div class="option-label-row">
+              <span class="option-label">Size</span>
+              <span class="option-selected" id="selectedSizeLabel">Select a size</span>
+            </div>
+            <div class="size-options" id="sizeOptions">
+              <!-- sizes injected -->
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label-row">
+              <span class="option-label">Color</span>
+              <span class="option-selected" id="selectedColorLabel"></span>
+            </div>
+            <div class="color-options" id="colorOptions">
+              <!-- colors injected -->
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label-row">
+              <span class="option-label">Quantity</span>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" id="qtyDecr" type="button" aria-label="Decrease quantity">−</button>
+              <input type="number" id="qtyInput" class="qty-input" value="1" min="1" max="10" inputmode="numeric" />
+              <button class="qty-btn" id="qtyIncr" type="button" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <p class="product-modal-note" id="productModalNote" role="status" aria-live="polite"></p>
+
+          <div class="product-modal-actions">
+            <button class="btn btn-primary btn-block" id="addToCartBtn">Add to bag</button>
+          </div>
+
+          <div class="product-modal-perks">
+            <span class="perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>Delivery across Ghana</span>
+            <span class="perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Pay with MoMo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="cartBackdrop"></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="cartTitle">Your bag</h2>
+        <button class="modal-close" id="cartClose" aria-label="Close cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="cartItems">
+        <!-- Cart items rendered by JS -->
+      </div>
+      <div class="drawer-footer">
+        <div class="cart-totals">
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">GHS 0.00</span>
+          </div>
+          <div class="cart-total-row">
+            <span>Delivery</span>
+            <span id="cartDelivery">Calculated at checkout</span>
+          </div>
+          <div class="cart-total-row cart-total-row-strong">
+            <span>Total</span>
+            <span id="cartTotal">GHS 0.00</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to checkout</button>
+        <p class="cart-safe-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-2px"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/></svg>
+          Secure Mobile Money checkout
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="checkoutTitle">
+    <div class="modal-backdrop" id="checkoutBackdrop"></div>
+    <div class="modal-panel modal-panel-wide modal-panel-checkout">
+      <button class="modal-close" id="checkoutClose" aria-label="Close checkout">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="checkout-layout">
+        <div class="checkout-main">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Checkout</p>
+          <h2 class="checkout-title" id="checkoutTitle">Complete your order</h2>
+          <p class="checkout-lead">Enter your details and pay securely with Mobile Money.</p>
+
+          <form id="checkoutForm" class="checkout-form" novalidate>
+            <div class="form-section">
+              <h3 class="form-section-title"><span class="step-num">1</span> Contact information</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="custName">Full name</label>
+                  <input type="text" id="custName" name="name" placeholder="e.g. Ama Serwaa" required autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="custPhone">Phone number (MoMo)</label>
+                  <input type="tel" id="custPhone" name="phone" placeholder="e.g. 024 123 4567" required autocomplete="tel" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="custEmail">Email address <span class="optional">(optional, for receipt)</span></label>
+                <input type="email" id="custEmail" name="email" placeholder="e.g. ama@example.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title"><span class="step-num">2</span> Delivery details</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="deliveryMethod">Delivery method</label>
+                  <select id="deliveryMethod" name="deliveryMethod" required>
+                    <option value="delivery">Delivery</option>
+                    <option value="pickup">Pickup in Accra (Free)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="custRegion">Region</label>
+                  <select id="custRegion" name="region" required>
+                    <option value="">Select region</option>
+                    <option value="Greater Accra">Greater Accra</option>
+                    <option value="Ashanti">Ashanti</option>
+                    <option value="Western">Western</option>
+                    <option value="Central">Central</option>
+                    <option value="Eastern">Eastern</option>
+                    <option value="Volta">Volta</option>
+                    <option value="Northern">Northern</option>
+                    <option value="Upper East">Upper East</option>
+                    <option value="Upper West">Upper West</option>
+                    <option value="Bono">Bono</option>
+                    <option value="Bono East">Bono East</option>
+                    <option value="Ahafo">Ahafo</option>
+                    <option value="Savannah">Savannah</option>
+                    <option value="North East">North East</option>
+                    <option value="Oti">Oti</option>
+                    <option value="Western North">Western North</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="custAddress">Delivery address / area</label>
+                <input type="text" id="custAddress" name="address" placeholder="e.g. East Legon, near A&C Mall" required autocomplete="street-address" />
+              </div>
+              <div class="field">
+                <label for="custNote">Order note <span class="optional">(optional)</span></label>
+                <textarea id="custNote" name="note" rows="2" placeholder="Any special instructions?"></textarea>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title"><span class="step-num">3</span> Payment</h3>
+              <p class="payment-intro">Choose your Mobile Money network. You’ll be prompted to approve the payment on your phone.</p>
+              <div class="momo-options" id="momoOptions">
+                <label class="momo-option">
+                  <input type="radio" name="momoNetwork" value="mtn" checked />
+                  <span class="momo-option-card">
+                    <span class="momo-radio" aria-hidden="true"></span>
+                    <span class="momo-option-logo provider-mtn"><span class="provider-logo-text">MTN</span></span>
+                    <span class="momo-option-name">MTN MoMo</span>
+                  </span>
+                </label>
+                <label class="momo-option">
+                  <input type="radio" name="momoNetwork" value="telecel" />
+                  <span class="momo-option-card">
+                    <span class="momo-radio" aria-hidden="true"></span>
+                    <span class="momo-option-logo provider-telecel"><span class="provider-logo-text">Telecel</span></span>
+                    <span class="momo-option-name">Telecel Cash</span>
+                  </span>
+                </label>
+                <label class="momo-option">
+                  <input type="radio" name="momoNetwork" value="airteltigo" />
+                  <span class="momo-option-card">
+                    <span class="momo-radio" aria-hidden="true"></span>
+                    <span class="momo-option-logo provider-at"><span class="provider-logo-text">AT</span></span>
+                    <span class="momo-option-name">AirtelTigo</span>
+                  </span>
+                </label>
+              </div>
+              <p class="payment-security">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-2px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Your payment is processed securely. We never store your MoMo PIN.
+              </p>
+            </div>
+
+            <p class="form-error" id="checkoutError" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn-primary btn-block btn-pay" id="payBtn">
+              <span class="btn-pay-label">Place order & pay</span>
+              <span class="btn-pay-amount" id="payBtnAmount"></span>
+            </button>
+            <p class="pay-note">By placing your order, you agree to be contacted on the phone number provided for delivery updates.</p>
+          </form>
+        </div>
+
+        <div class="checkout-summary">
+          <div class="summary-card">
+            <h3 class="summary-title">Order summary</h3>
+            <div class="summary-items" id="summaryItems">
+              <!-- summary items -->
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">GHS 0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span id="summaryDelivery">GHS 0.00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row summary-row-total">
+              <span>Total</span>
+              <span id="summaryTotal">GHS 0.00</span>
+            </div>
+            <p class="summary-currency">All prices in Ghana Cedis (GHS)</p>
+          </div>
+          <div class="summary-help">
+            <p class="summary-help-title">Need help?</p>
+            <p class="summary-help-text">WhatsApp us at <a href="https://wa.me/233501234567" target="_blank" rel="noopener">+233 50 123 4567</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="successTitle">
+    <div class="modal-backdrop" id="successBackdrop"></div>
+    <div class="modal-panel modal-panel-small success-panel">
+      <div class="success-icon-wrap">
+        <svg class="success-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <p class="eyebrow eyebrow-center"><span class="eyebrow-line"></span><span class="eyebrow-line"></span>Order received</p>
+      <h2 class="success-title" id="successTitle">Thank you for your order!</h2>
+      <p class="success-message" id="successMessage">Your payment was successful and your order has been received.</p>
+      <div class="success-receipt">
+        <div class="receipt-row">
+          <span>Order number</span>
+          <strong id="successOrderId"></strong>
+        </div>
+        <div class="receipt-row">
+          <span>Amount</span>
+          <strong id="successAmount"></strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment</span>
+          <strong id="successMethod"></strong>
+        </div>
+      </div>
+      <p class="success-next">We'll call or WhatsApp you to confirm delivery. A copy of your order details is saved on this device.</p>
+      <div class="success-actions">
+        <button class="btn btn-primary btn-block" id="successClose">Continue shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Paystack inline script (used when a public key is configured) -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
