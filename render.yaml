@@ -42,15 +42,7 @@ services:
         sync: false
       - key: PAYSTACK_PUBLIC_KEY
         value: pk_test_d7ff20353d4a334cd5cb4abfe3cf3fb9de0563d1
-      - key: PAYSTACK_SECRET_KEY
-        sync: false
-      - key: SMTP_HOST
-        sync: false
       - key: SMTP_PORT
         value: 587
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
       - key: SMTP_FROM
         value: Kings and Queens Clothz and More <no-reply@kingsandqueensclothz.com>

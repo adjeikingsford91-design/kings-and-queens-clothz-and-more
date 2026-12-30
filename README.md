@@ -20,12 +20,12 @@ Professional, mobile-friendly dress shop with **animated hero dress slider**, ca
 
 1. Sign in at https://render.com and click **New → Blueprint**
 2. Select repo `adjeikingsford91-design/kings-and-queens-clothz-and-more` (branch `main`, path `render.yaml`)
-3. When prompted, fill in:
-   - **ADMIN_PASSWORD**: a strong admin password (12+ chars, upper/lower/number/symbol)
-   - **PAYSTACK_SECRET_KEY**: your Paystack secret key (`sk_test_...` for testing, `sk_live_...` for real money) — **never commit this**
-   - **SMTP_HOST / SMTP_USER / SMTP_PASS** (optional, for email verification & password reset)
+3. When prompted, fill in **ADMIN_PASSWORD** (12+ chars, upper/lower/number/symbol) — only this is required
 4. Click **Apply** and wait for all three resources to become **Live**
-5. Storefront: https://kings-and-queens-clothz-and-more.onrender.com
+5. Then in `kings-and-queens-api` → **Environment**, add (optional but recommended):
+   - `PAYSTACK_SECRET_KEY` = `sk_test_...` (or `sk_live_...` when live) — **never commit this**
+   - `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` for email verification & password reset
+6. Storefront: https://kings-and-queens-clothz-and-more.onrender.com
    API: https://kings-and-queens-api.onrender.com/api/health
 
 > **Admin sign-in:** use `ADMIN_EMAIL` (`adjeikingsford91@gmail.com`) + `ADMIN_PASSWORD` on `login.html`. Enable 2FA in **Security / 2FA** immediately.
