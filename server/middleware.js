@@ -12,11 +12,15 @@ const SESSION_COOKIE = config.isProd ? '__Host-kq_session' : 'kq_session';
 const MFA_COOKIE = config.isProd ? '__Host-kq_mfa' : 'kq_mfa';
 const CSRF_COOKIE = 'kq_csrf';
 
+// Storefront and API live on different Render subdomains (separate sites due to the
+// Public Suffix List), so production cookies must be SameSite=None; Secure.
+const COOKIE_SAME_SITE = config.isProd ? 'none' : 'lax';
+
 function cookieOptions(maxAgeMs) {
   return {
     httpOnly: true,
     secure: config.cookieSecure,
-    sameSite: 'lax',
+    sameSite: COOKIE_SAME_SITE,
     path: '/',
     maxAge: maxAgeMs
   };
@@ -26,13 +30,13 @@ function setSessionCookie(res, token) {
   res.cookie(SESSION_COOKIE, token, cookieOptions(config.sessionTtlMs));
 }
 function clearSessionCookie(res) {
-  res.clearCookie(SESSION_COOKIE, { path: '/', secure: config.cookieSecure, sameSite: 'lax', httpOnly: true });
+  res.clearCookie(SESSION_COOKIE, { path: '/', secure: config.cookieSecure, sameSite: COOKIE_SAME_SITE, httpOnly: true });
 }
 function setMfaCookie(res, token) {
   res.cookie(MFA_COOKIE, token, cookieOptions(5 * 60 * 1000));
 }
 function clearMfaCookie(res) {
-  res.clearCookie(MFA_COOKIE, { path: '/', secure: config.cookieSecure, sameSite: 'lax', httpOnly: true });
+  res.clearCookie(MFA_COOKIE, { path: '/', secure: config.cookieSecure, sameSite: COOKIE_SAME_SITE, httpOnly: true });
 }
 
 function clientIp(req) {

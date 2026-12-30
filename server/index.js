@@ -40,7 +40,13 @@ const DUMMY_HASH = '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHRzYWx0c2FsdA$AAAAAA
 
 /* ---------- Helpers ---------- */
 function csrfCookieOptions() {
-  return { httpOnly: false, secure: config.cookieSecure, sameSite: 'lax', path: '/', maxAge: sec.MAX_AGE_SECONDS * 1000 };
+  return {
+    httpOnly: false,
+    secure: config.cookieSecure,
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    path: '/',
+    maxAge: sec.MAX_AGE_SECONDS * 1000
+  };
 }
 async function createSession(userId, req, res, mfaCompleted = true) {
   const token = sec.randomToken(32);
