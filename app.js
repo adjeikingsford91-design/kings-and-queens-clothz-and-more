@@ -17,11 +17,12 @@
   var STORE = {
     name: 'Kings and Queens Clothz and More',
     currency: 'GHS',
-    phone: '+233501234567',
-    phoneDisplay: '+233 50 123 4567',
-    email: 'hello@kingsandqueensclothz.com',
-    location: 'Accra, Ghana',
-    whatsapp: 'https://wa.me/233501234567'
+    phone: '+233248394592',
+    phoneDisplay: '+233 24 839 4592',
+    email: 'adjeikingsford91@gmail.com',
+    location: 'Ablekuma & UCC Campus, Accra, Ghana',
+    whatsapp: 'https://wa.me/233248394592',
+    pickupLocations: ['Ablekuma', 'UCC Campus']
   };
 
   // Add your Paystack public key to enable real Mobile Money checkout.
@@ -835,14 +836,14 @@
     if (method === 'pickup') {
       // Pickup: region/address still useful but adjust labels
       if (regionLabel) regionLabel.textContent = 'Region';
-      addressField.placeholder = 'e.g. Pickup in Accra';
+      addressField.placeholder = 'e.g. Ablekuma or UCC Campus';
       // default region to Greater Accra for pickup convenience
       if (!regionField.value) regionField.value = 'Greater Accra';
-      if (!addressField.value) addressField.value = 'Pickup in Accra';
+      if (!addressField.value) addressField.value = 'Ablekuma';
     } else {
       if (regionLabel) regionLabel.textContent = 'Region';
       addressField.placeholder = 'e.g. East Legon, near A&C Mall';
-      if (addressField.value === 'Pickup in Accra' || addressField.value === 'Pickup at Adora Boutique, Accra') addressField.value = '';
+      if (addressField.value === 'Pickup in Accra' || addressField.value === 'Pickup at Adora Boutique, Accra' || addressField.value === 'Ablekuma') addressField.value = '';
     }
     renderCheckoutSummary();
   }
@@ -953,7 +954,7 @@
   }
 
   function payWithPaystack(data, totals, reference) {
-    var email = data.email || (normalizePhone(data.phone).replace('+', '') + '@customer.kingsandqueensclothz.com');
+    var email = data.email || STORE.email;
     var amountPesewas = Math.round(totals.total * 100);
 
     setPayLoading(true);
@@ -1287,7 +1288,7 @@
 
         // Build a WhatsApp link as a convenient "send"
         var text = 'Hello Kings and Queens Clothz and More, my name is ' + name + ' (' + phone + '). ' + message;
-        var wa = 'https://wa.me/233501234567?text=' + encodeURIComponent(text);
+        var wa = STORE.whatsapp + '?text=' + encodeURIComponent(text);
 
         note.textContent = 'Thank you! Opening WhatsApp so you can send your message...';
         note.className = 'form-note';
