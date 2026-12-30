@@ -1128,37 +1128,8 @@
       });
     }
 
-    // Search toggle
-    var searchToggle = $('searchToggle');
-    var searchPanel = $('searchPanel');
+    // Visible shop search
     var searchInput = $('searchInput');
-    var closeSearch = $('closeSearch');
-
-    function openSearch() {
-      if (!searchPanel) return;
-      searchPanel.classList.add('open');
-      searchPanel.setAttribute('aria-hidden', 'false');
-      if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
-      if (searchInput) searchInput.focus();
-    }
-    function closeSearchPanel() {
-      if (!searchPanel) return;
-      searchPanel.classList.remove('open');
-      searchPanel.setAttribute('aria-hidden', 'true');
-      if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    if (searchToggle) {
-      searchToggle.addEventListener('click', function () {
-        if (searchPanel && searchPanel.classList.contains('open')) closeSearchPanel();
-        else openSearch();
-      });
-    }
-    if (closeSearch) {
-      closeSearch.addEventListener('click', function () {
-        closeSearchPanel();
-      });
-    }
     if (searchInput) {
       searchInput.addEventListener('input', function (e) {
         activeSearch = (e.target.value || '').trim();
@@ -1166,11 +1137,16 @@
       });
       searchInput.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-          closeSearchPanel();
-          if (searchToggle) searchToggle.focus();
+          searchInput.value = '';
+          activeSearch = '';
+          renderProducts();
         }
       });
     }
+
+    // Easy mobile bag button
+    var bottomCartBtn = $('bottomCartBtn');
+    if (bottomCartBtn) bottomCartBtn.addEventListener('click', openCart);
 
     // Category filters
     var filterWrap = $('categoryFilters');
@@ -1368,7 +1344,6 @@
         if ($('checkoutModal').classList.contains('open')) { closeModal('checkoutModal'); return; }
         if ($('productModal').classList.contains('open')) { closeModal('productModal'); return; }
         if ($('cartDrawer').classList.contains('open')) { closeCart(); return; }
-        if (searchPanel && searchPanel.classList.contains('open')) { closeSearchPanel(); return; }
         if (mainNav && mainNav.classList.contains('open')) {
           mainNav.classList.remove('open');
           mobileToggle.setAttribute('aria-expanded', 'false');
