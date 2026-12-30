@@ -18,20 +18,27 @@
 .account-link:hover { border-color: var(--accent); color: var(--accent-dark); }
 .account-logout { font-family: inherit; cursor: pointer; color: var(--ink-muted); }
 
-/* Soft crossfading + slow zoom background */
-.hero-bg-slide {
+/* Original .hero-bg-image restored + soft crossfade, zoom and drift animation */
+.hero-bg-image.hero-bg-slide {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
-  filter: saturate(0.22) brightness(0.55);
+  background-repeat: no-repeat;
+  filter: saturate(0.42) brightness(0.6);
   opacity: 0;
-  transform: scale(1.08);
-  transition: opacity 1.6s ease, transform 8s linear;
+  transform: scale(1.1);
+  transition: opacity 1.5s ease, transform 9s linear;
+  will-change: opacity, transform;
 }
-.hero-bg-slide.is-active {
+.hero-bg-image.hero-bg-slide.is-active {
   opacity: 1;
-  transform: scale(1.01);
+  transform: scale(1.03);
+  animation: heroBgDrift 6.5s ease-in-out alternate;
+}
+@keyframes heroBgDrift {
+  from { background-position: 48% 50%; transform: scale(1.02); }
+  to   { background-position: 52% 50%; transform: scale(1.06); }
 }
 
 /* Hero card slides: smooth crossfade + Ken Burns motion */

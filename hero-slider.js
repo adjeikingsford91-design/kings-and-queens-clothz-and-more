@@ -3,10 +3,11 @@
   'use strict';
 
   var SLIDES = [
-    { label: 'Featured Dress', title: 'Efua Maxi Dress', price: 'GHS 450', text: 'Flowy, feminine, effortless' },
-    { label: 'Bestseller',     title: 'Ama Wrap Dress',  price: 'GHS 320', text: 'Soft waist tie, easy drape' },
-    { label: 'Evening Edit',   title: 'Serwaa Evening',  price: 'GHS 520', text: 'Made for special occasions' },
-    { label: 'Workwear',       title: 'Kesi Midi Dress', price: 'GHS 380', text: 'Clean lines, polished fit' },
+    { label: 'New Collection', title: 'The Accra Edit',   price: 'GHS 280', text: 'Quality fabrics, tailored fit' },
+    { label: 'Featured Dress', title: 'Efua Maxi Dress',  price: 'GHS 450', text: 'Flowy, feminine, effortless' },
+    { label: 'Bestseller',     title: 'Ama Wrap Dress',   price: 'GHS 320', text: 'Soft waist tie, easy drape' },
+    { label: 'Evening Edit',   title: 'Serwaa Evening',   price: 'GHS 520', text: 'Made for special occasions' },
+    { label: 'Workwear',       title: 'Kesi Midi Dress',  price: 'GHS 380', text: 'Clean lines, polished fit' },
     { label: 'Luxe Pick',      title: 'Maame Satin Maxi', price: 'GHS 480', text: 'Satin glow, beautiful movement' }
   ];
   var INTERVAL_MS = 5500;
@@ -61,6 +62,7 @@
 
     for (var i = 0; i < slides.length; i++) slides[i].classList.toggle('is-active', i === current);
     for (var j = 0; j < bgSlides.length; j++) bgSlides[j].classList.toggle('is-active', j === current % bgSlides.length);
+    // Background layers are 1:1 with the hero card slides (including the original hero photo).
 
     if (dotsWrap) {
       var dots = dotsWrap.querySelectorAll('.hero-dot');
