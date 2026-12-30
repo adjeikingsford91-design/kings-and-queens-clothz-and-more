@@ -1,57 +1,68 @@
 ﻿# Kings and Queens Clothz and More (Ghana)
 
-A professional, mobile-friendly fashion and dress shop website with cart + Mobile Money checkout (Ghana).
+Professional, mobile-friendly dress shop with **animated hero dress slider**, cart, Guest or secure account checkout, **Mobile Money (Paystack)**, customer accounts with 2FA, and an admin dashboard.
 
-## What's included
-- Modern storefront (hero, product catalog, product quick view)
-- Shopping cart
-- Checkout form (delivery/pickup, Ghana regions/cities)
-- Mobile Money payment flow (MTN MoMo, Telecel Cash, AirtelTigo Money)
-- Paystack integration hook (set your public key to accept real payments)
-- Demo mode when no payment key is configured
+## Features
+- **Storefront:** animated hero carousel with changing dress photos, catalog search/filter/sort, quick view, cart
+- **Checkout:** delivery across Ghana regions or free pickup (Ablekuma & UCC Campus), MTN MoMo / Telecel Cash / AirtelTigo Money
+- **Secure customer accounts (`login.html`):**
+  - Email + strong password hashed with **Argon2id**
+  - **TOTP 2FA** (Google Authenticator / Authy) + one-time backup codes
+  - **HTTP-only, Secure, SameSite session cookies** stored server-side in PostgreSQL
+  - CSRF token protection, rate limiting, brute-force lockout, security event logging
+  - Password reset & email verification (when SMTP is configured)
+- **My Account (`account.html`):** profile, saved addresses, order history
+- **Admin Dashboard (`admin.html`):** orders + payment status, dress catalog CRUD, customers
+- **Server-verified payments:** Paystack transaction initialization + HMAC-signed webhook verification (only mark orders paid after Paystack confirms)
 
-## Run locally
-Open `index.html` in a browser.
+## Deploy on Render (Blueprint — recommended)
+`render.yaml` defines 3 resources: the static storefront, the secure Node API (`server/`), and PostgreSQL.
 
-For best results (and to avoid any browser file restrictions), serve the folder:
-- With VS Code: use the "Live Server" extension
-- With Python (if installed): `python -m http.server 8000` then open http://localhost:8000
+1. Sign in at https://render.com and click **New → Blueprint**
+2. Select repo `adjeikingsford91-design/kings-and-queens-clothz-and-more` (branch `main`, path `render.yaml`)
+3. When prompted, fill in:
+   - **ADMIN_PASSWORD**: a strong admin password (12+ chars, upper/lower/number/symbol)
+   - **PAYSTACK_SECRET_KEY**: your Paystack secret key (`sk_test_...` for testing, `sk_live_...` for real money) — **never commit this**
+   - **SMTP_HOST / SMTP_USER / SMTP_PASS** (optional, for email verification & password reset)
+4. Click **Apply** and wait for all three resources to become **Live**
+5. Storefront: https://kings-and-queens-clothz-and-more.onrender.com
+   API: https://kings-and-queens-api.onrender.com/api/health
 
-## Enable real Mobile Money payments (Paystack)
-1. Create a Paystack account and complete merchant verification.
-2. In the Paystack dashboard, enable Mobile Money for Ghana (GHS).
-3. Open `app.js` and set:
-   - `PAYSTACK_PUBLIC_KEY` to your Paystack public key (e.g. `pk_live_...` or `pk_test_...`)
-4. Host the site (see below). For production, confirm payments on a backend/webhook before fulfilling orders.
+> **Admin sign-in:** use `ADMIN_EMAIL` (`adjeikingsford91@gmail.com`) + `ADMIN_PASSWORD` on `login.html`. Enable 2FA in **Security / 2FA** immediately.
 
-> Important: This demo confirms payment on the client for simplicity. For a production store, add a small backend to verify transactions with Paystack's API and mark orders as paid only after verification.
+> **Render free Postgres note:** free PostgreSQL databases expire after **30 days** (with a 14-day grace period). For a lasting store, upgrade the database to a paid plan before then.
+
+## Go live with real Mobile Money payments
+1. Complete Paystack business verification in Ghana and enable **Mobile Money (GHS)**
+2. In Render → `kings-and-queens-api` → **Environment**, set BOTH:
+   - `PAYSTACK_PUBLIC_KEY` = `pk_live_...`
+   - `PAYSTACK_SECRET_KEY` = `sk_live_...`
+3. Render redeploys automatically. The storefront reads the public key from `/api/health`, so no code edit is needed.
+4. Set the Paystack webhook URL to:
+   `https://kings-and-queens-api.onrender.com/api/payments/webhook`
+
+### Test payments (test mode)
+- Paystack Ghana test number: `055 123 498 7` (MTN, no PIN/OTP)
+- Check **Admin → Orders** and confirm status becomes `paid` after webhook verification.
+
+## Local development
+```powershell
+cd server
+npm install
+$env:DATABASE_URL = "postgres://user:pass@localhost:5432/kings_and_queens"
+$env:SESSION_SECRET = "long-random-secret"
+$env:ENCRYPTION_KEY = "long-random-key"
+$env:ADMIN_PASSWORD = "StrongAdminPass!2026"
+npm start
+```
+Then open `index.html` with VS Code Live Server (or `python -m http.server 8000`).
 
 ## Customize
-- Products: edit the `PRODUCTS` array in `app.js`
-- Store name/contact: edit `STORE` in `app.js` and the header/footer in `index.html`
-- Colors/branding: edit CSS variables at the top of `styles.css`
+- **Hero slider photos & captions:** `hero-slider.js` (`SLIDES`) and `index.html` (`.hero-bg-slide` / `.hero-slide`)
+- **Dresses:** edit in **Admin → Dresses**, or the `PRODUCTS` array in `app.js` / `server/seed-products.json`
+- **Contact details:** `index.html` and `STORE` in `app.js`
+- **Colors:** CSS variables at the top of `styles.css`
 
-## Deploy (Render — recommended)
-This project includes `render.yaml` (Render Blueprint).
-
-1. Sign in at https://render.com (you can use GitHub login)
-2. Click **New → Blueprint**
-3. Connect/select repo: `adjeikingsford91-design/kings-and-queens-clothz-and-more`
-4. Click **Apply** — Render will publish the site at `https://kings-and-queens-clothz-and-more.onrender.com`
-5. Every push to `main` auto-deploys
-
-Alternative (manual Static Site):
-- **New → Static Site** → select the repo
-- **Build Command:** `echo "Static site"` (or leave blank)
-- **Publish Directory:** `.` (root)
-- Click **Create Static Site**
-
-## Deploy (GitHub Pages)
-After pushing to GitHub:
-1. Open the repo **Settings → Pages**
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**
-3. Choose branch **main** and folder **/ (root)**, then **Save**
-4. Your site will be live at https://adjeikingsford91-design.github.io/kings-and-queens-clothz-and-more/
-
-You can also deploy this static site on Netlify, Vercel (static), or any web host.
-For real payments you should also deploy a small backend endpoint for verification/webhooks.
+## Security notes
+- Secrets (`PAYSTACK_SECRET_KEY`, `SESSION_SECRET`, `ENCRYPTION_KEY`, SMTP password) live only in Render environment variables, never in the repo.
+- For production, use SMTP so email verification and password reset work, and keep the PostgreSQL database on a paid plan with backups.

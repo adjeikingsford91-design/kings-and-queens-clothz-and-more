@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.paystack.co; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://kings-and-queens-api.onrender.com https://api.paystack.co; frame-src https://js.paystack.co https://api.paystack.co https://paystack.com; form-action 'self'; base-uri 'self'; object-src 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Shop elegant dresses in Ghana from Kings and Queens Clothz and More. Pay securely with Mobile Money (MTN MoMo, Telecel Cash, AirtelTigo Money). Fast delivery in Accra and nationwide." />
   <title>Kings and Queens Clothz and More | Elegant Dresses in Ghana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="hero-slider.css" />
 </head>
 <body>
   <!-- Top announcement bar -->
@@ -39,6 +42,7 @@
       </nav>
 
       <div class="header-actions">
+        <span id="accountNavSlot"><a class="account-link" href="login.html">Sign in / Register</a></span>
         <button class="icon-btn" id="searchToggle" aria-label="Search dresses" aria-expanded="false" aria-controls="searchPanel">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
@@ -74,7 +78,10 @@
   <main id="home">
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <div class="hero-bg-image"></div>
+        <div class="hero-bg-slide is-active" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1800&auto=format&fit=crop')"></div>
+        <div class="hero-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1800&auto=format&fit=crop')"></div>
+        <div class="hero-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1800&auto=format&fit=crop')"></div>
+        <div class="hero-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1612336307429-8a898d10e223?q=80&w=1800&auto=format&fit=crop')"></div>
         <div class="hero-overlay"></div>
       </div>
       <div class="container hero-inner">
@@ -120,16 +127,33 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-card">
-            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1200&auto=format&fit=crop" alt="Woman wearing an elegant dress" class="hero-card-img" loading="eager" fetchpriority="high" />
-            <div class="hero-card-badge">
-              <p class="badge-label">New Collection</p>
-              <p class="badge-title">The Accra Edit</p>
+          <div class="hero-card" id="heroSlider" aria-roledescription="carousel" aria-label="Featured dresses">
+            <img class="hero-card-img hero-slide is-active" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1000&auto=format&fit=crop" alt="Efua Maxi Dress in Sand" loading="eager" fetchpriority="high" />
+            <img class="hero-card-img hero-slide" src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1000&auto=format&fit=crop" alt="Ama Wrap Dress in Terracotta" loading="eager" />
+            <img class="hero-card-img hero-slide" src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1000&auto=format&fit=crop" alt="Serwaa Evening Dress in Wine" loading="eager" />
+            <img class="hero-card-img hero-slide" src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?q=80&w=1000&auto=format&fit=crop" alt="Kesi Midi Dress in Cream" loading="eager" />
+            <img class="hero-card-img hero-slide" src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1000&auto=format&fit=crop" alt="Maame Satin Maxi in Champagne" loading="eager" />
+            <div class="hero-card-shade" aria-hidden="true"></div>
+
+            <div class="hero-card-badge" id="heroBadge" aria-live="polite">
+              <p class="badge-label" id="heroBadgeLabel">Featured Dress</p>
+              <p class="badge-title" id="heroBadgeTitle">Efua Maxi Dress</p>
             </div>
+
+            <div class="hero-slider-controls">
+              <button class="hero-arrow" type="button" id="heroPrev" aria-label="Previous dress">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div class="hero-dots" id="heroDots" role="tablist" aria-label="Choose a dress"></div>
+              <button class="hero-arrow" type="button" id="heroNext" aria-label="Next dress">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="hero-progress" aria-hidden="true"><span id="heroProgressFill"></span></div>
           </div>
-          <div class="hero-float-note">
-            <p class="float-note-price">From <strong>GHS 280</strong></p>
-            <p class="float-note-text">Quality fabrics, tailored fit</p>
+          <div class="hero-float-note" id="heroFloatNote" aria-live="polite">
+            <p class="float-note-price">From <strong id="heroFloatPrice">GHS 450</strong></p>
+            <p class="float-note-text" id="heroFloatText">Flowy, feminine, effortless</p>
           </div>
         </div>
       </div>
@@ -729,6 +753,9 @@
 
   <!-- Paystack inline script (used when a public key is configured) -->
   <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="api-config.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="hero-slider.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

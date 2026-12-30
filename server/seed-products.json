@@ -1,0 +1,216 @@
+[
+  {
+    "id": "ad-001",
+    "name": "Ama Wrap Dress",
+    "category": "casual",
+    "price": 320,
+    "badge": "Bestseller",
+    "badgeClass": "",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "value": "#b86a4f"
+      },
+      {
+        "name": "Olive",
+        "value": "#7a7a5a"
+      },
+      {
+        "name": "Navy",
+        "value": "#2f3a4a"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1200&auto=format&fit=crop",
+    "description": "A flattering wrap silhouette with a soft waist tie and an easy drape. Perfect for brunch, outings, and everyday elegance."
+  },
+  {
+    "id": "ad-002",
+    "name": "Kesi Midi Dress",
+    "category": "work",
+    "price": 380,
+    "badge": "New",
+    "badgeClass": "badge-accent",
+    "colors": [
+      {
+        "name": "Cream",
+        "value": "#e7dccd"
+      },
+      {
+        "name": "Black",
+        "value": "#2a2a2a"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "image": "https://images.unsplash.com/photo-1612336307429-8a898d10e223?q=80&w=1200&auto=format&fit=crop",
+    "description": "Clean lines and a polished midi length make this a workday favourite. Structured yet comfortable for all-day wear."
+  },
+  {
+    "id": "ad-003",
+    "name": "Serwaa Evening Dress",
+    "category": "evening",
+    "price": 520,
+    "badge": "Elegant",
+    "badgeClass": "",
+    "colors": [
+      {
+        "name": "Wine",
+        "value": "#6d2e3a"
+      },
+      {
+        "name": "Emerald",
+        "value": "#2f5e4e"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200&auto=format&fit=crop",
+    "description": "A graceful evening piece with a refined finish. Designed to turn heads at dinners, weddings, and special celebrations."
+  },
+  {
+    "id": "ad-004",
+    "name": "Efua Maxi Dress",
+    "category": "maxi",
+    "price": 450,
+    "badge": "Popular",
+    "badgeClass": "",
+    "colors": [
+      {
+        "name": "Sand",
+        "value": "#d8c4a8"
+      },
+      {
+        "name": "Rust",
+        "value": "#a65a3a"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1200&auto=format&fit=crop",
+    "description": "Flowy, feminine, and effortless. This maxi dress gives you comfort and movement with a beautifully elevated look."
+  },
+  {
+    "id": "ad-005",
+    "name": "Naa Shirt Dress",
+    "category": "work",
+    "price": 350,
+    "badge": "",
+    "badgeClass": "",
+    "colors": [
+      {
+        "name": "Sky",
+        "value": "#9fb3c8"
+      },
+      {
+        "name": "White",
+        "value": "#efebe6"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=1200&auto=format&fit=crop",
+    "description": "A smart shirt dress with a relaxed tailored feel. Easy to style for the office or a polished weekend look."
+  },
+  {
+    "id": "ad-006",
+    "name": "Akua Bodycon Dress",
+    "category": "evening",
+    "price": 340,
+    "badge": "Hot",
+    "badgeClass": "badge-accent",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#222222"
+      },
+      {
+        "name": "Chocolate",
+        "value": "#5a3e2f"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "image": "https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=1200&auto=format&fit=crop",
+    "description": "A sleek, confidence-boosting silhouette with a smooth fit. Ideal for date nights and evening plans."
+  },
+  {
+    "id": "ad-007",
+    "name": "Yaa Summer Midi",
+    "category": "casual",
+    "price": 290,
+    "badge": "Value",
+    "badgeClass": "",
+    "colors": [
+      {
+        "name": "Peach",
+        "value": "#e3b8a4"
+      },
+      {
+        "name": "Lilac",
+        "value": "#c7bfd6"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop",
+    "description": "Light, breezy, and easy to wear. The kind of dress you will reach for on warm Accra days."
+  },
+  {
+    "id": "ad-008",
+    "name": "Maame Satin Maxi",
+    "category": "maxi",
+    "price": 480,
+    "badge": "Luxe",
+    "badgeClass": "",
+    "colors": [
+      {
+        "name": "Champagne",
+        "value": "#d9c7ad"
+      },
+      {
+        "name": "Forest",
+        "value": "#3f5a4a"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop",
+    "description": "A satin-finish maxi with a soft glow and beautiful movement. A premium pick for occasions that matter."
+  }
+]

@@ -30,6 +30,10 @@
   // Test key (safe for testing): pk_test_... | Live key: pk_live_...
   var PAYSTACK_PUBLIC_KEY = 'pk_test_d7ff20353d4a334cd5cb4abfe3cf3fb9de0563d1';
 
+  // Secure backend API (optional but recommended for real orders & accounts)
+  var API_URL = (window.KQ_API_URL || '').replace(/\/+$/, '');
+  var apiOnline = false;
+
   var DELIVERY_FEES = {
     pickup: 0,
     'Greater Accra': 30,
@@ -915,7 +919,12 @@
     };
   }
 
-  function handleCheckoutSubmit(e) {
+  function apiRequest(path, options) {
+    if (!window.KQAuth || !API_URL) return Promise.reject(new Error('API unavailable'));
+    return window.KQAuth.api(path, options);
+  }
+
+  async function handleCheckoutSubmit(e) {
     e.preventDefault();
     var data = getCustomerFormData();
     var err = validateCheckout(data);
@@ -930,14 +939,53 @@
     var totals = getOrderTotal();
     var reference = generateReference();
 
-    // If Paystack key is configured, use Paystack
+    // Prefer server-created order + server-verified Paystack payment when API is online
+    if (apiOnline) {
+      setPayLoading(true);
+      try {
+        var res = await apiRequest('/api/orders', {
+          method: 'POST',
+          body: {
+            name: data.name,
+            phone: data.phone,
+            email: data.email || '',
+            region: data.region,
+            address: data.address,
+            deliveryMethod: data.deliveryMethod,
+            note: data.note,
+            momoNetwork: data.momoNetwork,
+            items: cart.map(function (item) {
+              return { productId: item.productId, qty: item.qty, size: item.size, color: item.color };
+            })
+          }
+        });
+        setPayLoading(false);
+        if (res.mode === 'server_verified' && res.authorizationUrl) {
+          clearCart();
+          window.location.href = res.authorizationUrl;
+          return;
+        }
+        if (PAYSTACK_PUBLIC_KEY && typeof PaystackPop !== 'undefined' && PaystackPop) {
+          payWithPaystack(data, totals, res.orderId, true);
+        } else {
+          payDemo(data, totals, res.orderId);
+        }
+        return;
+      } catch (apiErr) {
+        setPayLoading(false);
+        errEl.textContent = apiErr.message || 'Could not place your order. Please try again.';
+        showToast(errEl.textContent, 'error');
+        return;
+      }
+    }
+
+    // Offline fallback: original client-side flow
     if (PAYSTACK_PUBLIC_KEY && typeof PaystackPop !== 'undefined' && PaystackPop && typeof PaystackPop.setup === 'function') {
-      payWithPaystack(data, totals, reference);
+      payWithPaystack(data, totals, reference, false);
     } else if (PAYSTACK_PUBLIC_KEY && (typeof PaystackPop === 'undefined' || !PaystackPop)) {
       errEl.textContent = 'Payment system could not load. Please check your connection and try again.';
       showToast('Payment system could not load.', 'error');
     } else {
-      // Demo mode
       payDemo(data, totals, reference);
     }
   }
@@ -953,7 +1001,7 @@
     }, 1200);
   }
 
-  function payWithPaystack(data, totals, reference) {
+  function payWithPaystack(data, totals, reference, serverOrder) {
     var email = data.email || STORE.email;
     var amountPesewas = Math.round(totals.total * 100);
 
@@ -982,9 +1030,9 @@
           order_note: data.note || ''
         },
         callback: function (response) {
-          // IMPORTANT: For production, verify response.reference on your backend before fulfillment.
           setPayLoading(false);
-          var order = buildOrder(reference, data, totals, 'Paid', {
+          var statusLabel = serverOrder ? 'Awaiting verification' : 'Paid';
+          var order = buildOrder(reference, data, totals, statusLabel, {
             reference: response.reference,
             status: response.status,
             trans: response.trans,
@@ -992,6 +1040,12 @@
             message: response.message
           });
           saveOrder(order);
+          if (serverOrder && apiOnline) {
+            apiRequest('/api/orders/' + encodeURIComponent(reference) + '/client-confirm', {
+              method: 'POST',
+              body: { reference: response.reference }
+            }).catch(function () {});
+          }
           completeOrder(order);
         },
         onClose: function () {
@@ -1025,6 +1079,9 @@
     $('successMethod').textContent = order.payment.network + ' (Mobile Money)';
 
     var msg = 'Your payment was successful and your order has been received.';
+    if (order.status === 'Awaiting verification') {
+      msg = 'Your payment was submitted. We will confirm it in Paystack and send your order shortly. You can check your order status on the My Account page.';
+    }
     if (order.payment.provider === 'Demo') {
       msg = 'Your demo order has been placed successfully. To accept real Mobile Money payments, add your Paystack public key in app.js.';
     }
@@ -1330,11 +1387,50 @@
   // ===========================
   // INIT
   // ===========================
+  function prefillCustomer(user, addresses) {
+    if (!user) return;
+    if ($('custName') && !$('custName').value) $('custName').value = user.name || '';
+    if ($('custEmail') && !$('custEmail').value) $('custEmail').value = user.email || '';
+    if ($('custPhone') && !$('custPhone').value) $('custPhone').value = user.phone || '';
+    var def = (addresses || []).find(function (a) { return a.is_default; }) || (addresses || [])[0];
+    if (def) {
+      if ($('custRegion') && !$('custRegion').value) $('custRegion').value = def.region;
+      if ($('custAddress') && !$('custAddress').value) $('custAddress').value = def.address;
+      if ($('custName') && !$('custName').value) $('custName').value = def.recipient_name;
+      if ($('custPhone') && !$('custPhone').value) $('custPhone').value = def.phone;
+    }
+  }
+
+  async function syncWithServer() {
+    if (!API_URL || !window.KQAuth) return;
+    try {
+      var authData = await apiRequest('/api/auth/csrf');
+      apiOnline = true;
+      try {
+        var health = await apiRequest('/api/health');
+        if (health && health.paystackPublicKey) PAYSTACK_PUBLIC_KEY = health.paystackPublicKey;
+      } catch (_) {}
+      if (authData.user) {
+        var extra = Promise.resolve({ addresses: [] });
+        try { extra = apiRequest('/api/account/addresses'); } catch (_) {}
+        extra.then(function (addrData) { prefillCustomer(authData.user, addrData.addresses); }).catch(function () {});
+      }
+      var prodData = await apiRequest('/api/products');
+      if (prodData.products && prodData.products.length) {
+        PRODUCTS = prodData.products;
+        renderProducts();
+      }
+    } catch (_) {
+      apiOnline = false;
+    }
+  }
+
   function init() {
     renderProducts();
     renderCart();
     renderCheckoutSummary();
     bindEvents();
+    syncWithServer();
 
     // Expose a tiny API for debugging/customization
     window.KQStore = {

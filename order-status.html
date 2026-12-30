@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://kings-and-queens-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Order Status | Kings and Queens Clothz and More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a class="brand" href="index.html" aria-label="Kings and Queens Clothz and More home">
+        <span class="brand-mark">KQ</span>
+        <span class="brand-name">Kings &amp; Queens <span class="brand-accent">Clothz</span></span>
+      </a>
+      <div class="header-actions"><a class="account-link" href="index.html">Back to shop</a></div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <p class="auth-eyebrow">Payment Confirmation</p>
+      <h1 class="auth-title">Your order status</h1>
+      <p class="auth-subtitle">We confirm Mobile Money payments directly with Paystack before dispatching.</p>
+      <div id="statusAlert" class="alert info show">Checking your order...</div>
+      <div id="statusDetails" style="display:none">
+        <p><strong>Order:</strong> <span id="orderIdText"></span></p>
+        <p><strong>Status:</strong> <span class="badge" id="orderStatusBadge"></span></p>
+        <p><strong>Total:</strong> <span id="orderTotalText"></span></p>
+        <p class="form-hint" id="statusHint"></p>
+      </div>
+      <div class="auth-links" style="margin-top:26px">
+        <a class="text-link" href="index.html#shop">Continue shopping</a>
+        <a class="text-link" href="account.html">My account</a>
+      </div>
+    </div>
+  </main>
+  <footer class="status-footer">Questions? WhatsApp +233 24 839 4592</footer>
+
+  <script src="api-config.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="order-status.js"></script>
+</body>
+</html>

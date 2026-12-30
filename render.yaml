@@ -1,6 +1,56 @@
+databases:
+  - name: kings-and-queens-db
+    databaseName: kings_and_queens
+    user: kq_user
+    plan: free
+
 services:
+  # Public storefront (HTML/CSS/JS)
   - type: web
     name: kings-and-queens-clothz-and-more
     runtime: static
     buildCommand: echo "Static site - no build step required"
     staticPublishPath: .
+
+  # Secure API: customer accounts, 2FA, orders, admin, Paystack verification
+  - type: web
+    name: kings-and-queens-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kings-and-queens-db
+          property: connectionString
+      - key: FRONTEND_URL
+        value: https://kings-and-queens-clothz-and-more.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: adjeikingsford91@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        value: pk_test_d7ff20353d4a334cd5cb4abfe3cf3fb9de0563d1
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        value: Kings and Queens Clothz and More <no-reply@kingsandqueensclothz.com>

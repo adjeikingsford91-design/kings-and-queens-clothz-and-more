@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://kings-and-queens-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sign in | Kings and Queens Clothz and More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a class="brand" href="index.html" aria-label="Kings and Queens Clothz and More home">
+        <span class="brand-mark">KQ</span>
+        <span class="brand-name">Kings &amp; Queens <span class="brand-accent">Clothz</span></span>
+      </a>
+      <div class="header-actions"><a class="account-link" href="index.html">Back to shop</a></div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="security-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Protected by encrypted sign-in &amp; 2FA
+      </div>
+
+      <div id="globalAlert" class="alert" role="alert"></div>
+
+      <!-- Main auth view -->
+      <div class="view active" id="viewAuth">
+        <p class="auth-eyebrow">Customer &amp; Admin Access</p>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Sign in to view your orders, save addresses, and check out faster.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" id="tabLogin" role="tab" aria-selected="true">Sign in</button>
+          <button class="tab-btn" type="button" id="tabRegister" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-field">
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="auth-btn" type="submit" id="loginSubmit">Sign in securely</button>
+          <div class="auth-links">
+            <button class="text-link" type="button" id="showForgotBtn">Forgot password?</button>
+            <span>Guest checkout is still available</span>
+          </div>
+        </form>
+
+        <form id="registerForm" novalidate style="display:none">
+          <div class="form-field">
+            <label for="regName">Full name</label>
+            <input id="regName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="regEmail">Email address</label>
+            <input id="regEmail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="regPhone">Ghana phone / WhatsApp (optional)</label>
+            <input id="regPhone" name="phone" type="tel" autocomplete="tel" placeholder="024 123 4567">
+          </div>
+          <div class="form-field">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" name="password" type="password" autocomplete="new-password" required>
+            <p class="form-hint">At least 12 characters with uppercase, lowercase, number &amp; symbol.</p>
+          </div>
+          <div class="form-field">
+            <label for="regConfirm">Confirm password</label>
+            <input id="regConfirm" name="confirm" type="password" autocomplete="new-password" required>
+          </div>
+          <button class="auth-btn" type="submit" id="registerSubmit">Create my account</button>
+        </form>
+      </div>
+
+      <!-- 2FA verification view -->
+      <div class="view" id="viewMfa">
+        <p class="auth-eyebrow">Two-Factor Verification</p>
+        <h1 class="auth-title">One more step</h1>
+        <p class="auth-subtitle">Enter the 6-digit code from your authenticator app (or one of your backup codes).</p>
+        <form id="mfaForm" novalidate>
+          <div class="form-field">
+            <label for="mfaCode">Authenticator code</label>
+            <input id="mfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="12" required>
+          </div>
+          <button class="auth-btn" type="submit" id="mfaSubmit">Verify &amp; sign in</button>
+          <div class="auth-links"><button class="text-link" type="button" id="mfaBackBtn">Back to sign in</button></div>
+        </form>
+      </div>
+
+      <!-- Forgot password view -->
+      <div class="view" id="viewForgot">
+        <p class="auth-eyebrow">Account Recovery</p>
+        <h1 class="auth-title">Reset password</h1>
+        <p class="auth-subtitle">Enter your email and we’ll send a secure reset link if an account exists.</p>
+        <form id="forgotForm" novalidate>
+          <div class="form-field">
+            <label for="forgotEmail">Email address</label>
+            <input id="forgotEmail" type="email" autocomplete="email" required>
+          </div>
+          <button class="auth-btn" type="submit" id="forgotSubmit">Send reset link</button>
+          <div class="auth-links"><button class="text-link" type="button" id="forgotBackBtn">Back to sign in</button></div>
+        </form>
+      </div>
+
+      <!-- Reset password view -->
+      <div class="view" id="viewReset">
+        <p class="auth-eyebrow">Account Recovery</p>
+        <h1 class="auth-title">Choose a new password</h1>
+        <p class="auth-subtitle">Use a strong password you haven’t used before.</p>
+        <form id="resetForm" novalidate>
+          <div class="form-field">
+            <label for="resetPassword">New password</label>
+            <input id="resetPassword" type="password" autocomplete="new-password" required>
+            <p class="form-hint">12+ characters, uppercase, lowercase, number &amp; symbol.</p>
+          </div>
+          <div class="form-field">
+            <label for="resetConfirm">Confirm new password</label>
+            <input id="resetConfirm" type="password" autocomplete="new-password" required>
+          </div>
+          <button class="auth-btn" type="submit" id="resetSubmit">Update password</button>
+        </form>
+      </div>
+
+      <!-- Signed-in 2FA management view -->
+      <div class="view" id="viewSecurity">
+        <p class="auth-eyebrow">Account Security</p>
+        <h1 class="auth-title">Two-factor authentication</h1>
+        <p class="auth-subtitle">Add an authenticator app (Google Authenticator, Authy, Microsoft Authenticator) for stronger protection.</p>
+        <div id="securityStatus" class="alert info show">Checking your security status...</div>
+
+        <div id="setupStartBlock">
+          <button class="auth-btn" type="button" id="start2faBtn">Set up 2FA</button>
+        </div>
+        <div id="setupQrBlock" style="display:none">
+          <div class="qr-box">
+            <img id="qrImage" alt="Authenticator QR code">
+            <p class="form-hint">Scan with your authenticator app, or enter this key manually:</p>
+            <code class="secret-code" id="secretKey"></code>
+          </div>
+          <form id="enable2faForm" novalidate>
+            <div class="form-field">
+              <label for="enableCode">6-digit code from app</label>
+              <input id="enableCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+            </div>
+            <button class="auth-btn" type="submit" id="enable2faSubmit">Enable 2FA</button>
+          </form>
+        </div>
+        <div id="backupBlock" style="display:none">
+          <div class="alert success show">2FA is enabled. Save these one-time backup codes somewhere safe — they won’t be shown again.</div>
+          <div class="backup-codes" id="backupCodesList"></div>
+          <button class="auth-btn secondary" type="button" id="doneBackupBtn" style="margin-top:20px">Done</button>
+        </div>
+        <div id="disableBlock" style="display:none">
+          <form id="disable2faForm" novalidate>
+            <div class="form-field">
+              <label for="disablePassword">Your password</label>
+              <input id="disablePassword" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="form-field">
+              <label for="disableCode">Current 6-digit code or backup code</label>
+              <input id="disableCode" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+            </div>
+            <button class="auth-btn danger" type="submit" id="disable2faSubmit">Turn off 2FA</button>
+          </form>
+        </div>
+        <div class="auth-links" style="margin-top:24px">
+          <button class="text-link" type="button" id="toAccountBtn">Go to my account</button>
+          <button class="text-link" type="button" id="signOutBtn">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="status-footer">Encrypted with Argon2id · Secure HTTP-only sessions · Rate-limited sign-in</footer>
+
+  <script src="api-config.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

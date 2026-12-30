@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://kings-and-queens-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>My Account | Kings and Queens Clothz and More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a class="brand" href="index.html" aria-label="Kings and Queens Clothz and More home">
+        <span class="brand-mark">KQ</span>
+        <span class="brand-name">Kings &amp; Queens <span class="brand-accent">Clothz</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="account-link" href="index.html">Shop dresses</a>
+        <a class="account-link" href="login.html?setup=2fa">Security / 2FA</a>
+        <button class="account-link account-logout" type="button" id="signOutBtn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="container" style="max-width: 960px">
+      <div id="globalAlert" class="alert" role="alert"></div>
+      <div id="accountContent" style="display:none">
+        <p class="auth-eyebrow">Your Space</p>
+        <h1 class="auth-title" id="greeting">My account</h1>
+        <p class="auth-subtitle">Manage your details, saved delivery addresses, and order history.</p>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Profile details</h2>
+            <span class="badge" id="securityBadge">2FA off</span>
+          </div>
+          <form id="profileForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="profileName">Full name</label>
+                <input id="profileName" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="profilePhone">Ghana phone / WhatsApp</label>
+                <input id="profilePhone" type="tel" autocomplete="tel" placeholder="024 123 4567">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="profileEmail">Email address</label>
+              <input id="profileEmail" type="email" disabled>
+              <p class="form-hint">Your email is used for sign-in and cannot be changed here.</p>
+            </div>
+            <button class="auth-btn secondary" type="submit" id="profileSubmit" style="width:auto;min-width:180px">Save changes</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Saved addresses</h2>
+            <button class="account-link" type="button" id="toggleAddressForm">+ Add address</button>
+          </div>
+          <form id="addressForm" novalidate style="display:none; margin-bottom: 22px; padding: 20px; background: var(--paper); border-radius: var(--radius-md)">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="addrLabel">Label</label>
+                <input id="addrLabel" type="text" placeholder="Home / Office / Hostel" value="Home">
+              </div>
+              <div class="form-field">
+                <label for="addrName">Recipient name</label>
+                <input id="addrName" type="text" autocomplete="name" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="addrPhone">Ghana phone</label>
+                <input id="addrPhone" type="tel" autocomplete="tel" placeholder="024 123 4567" required>
+              </div>
+              <div class="form-field">
+                <label for="addrRegion">Region</label>
+                <select id="addrRegion" required>
+                  <option value="">Select region</option>
+                  <option>Greater Accra</option><option>Ashanti</option><option>Western</option><option>Central</option>
+                  <option>Eastern</option><option>Volta</option><option>Northern</option><option>Upper East</option>
+                  <option>Upper West</option><option>Bono</option><option>Bono East</option><option>Ahafo</option>
+                  <option>Savannah</option><option>North East</option><option>Oti</option><option>Western North</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="addrAddress">Street / landmark / pickup point</label>
+              <input id="addrAddress" type="text" placeholder="e.g. Ablekuma, near the market" required>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;margin-bottom:16px">
+              <input type="checkbox" id="addrDefault" style="width:auto"> Make default address
+            </label>
+            <button class="auth-btn" type="submit" id="addrSubmit" style="width:auto;min-width:180px">Save address</button>
+          </form>
+          <div id="addressesList"><p class="empty-state">Loading addresses...</p></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Order history</h2>
+            <span class="order-meta" id="orderCount"></span>
+          </div>
+          <div id="ordersList"><p class="empty-state">Loading orders...</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="status-footer">Your account is protected with encrypted sessions &amp; CSRF protection.</footer>
+
+  <script src="api-config.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
