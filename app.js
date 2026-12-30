@@ -26,7 +26,8 @@
 
   // Add your Paystack public key to enable real Mobile Money checkout.
   // Leave empty to use demo checkout mode (no real charge).
-  var PAYSTACK_PUBLIC_KEY = '';
+  // Test key (safe for testing): pk_test_... | Live key: pk_live_...
+  var PAYSTACK_PUBLIC_KEY = 'pk_test_d7ff20353d4a334cd5cb4abfe3cf3fb9de0563d1';
 
   var DELIVERY_FEES = {
     pickup: 0,
