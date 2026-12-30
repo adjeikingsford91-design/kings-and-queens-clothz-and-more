@@ -31,6 +31,21 @@ For best results (and to avoid any browser file restrictions), serve the folder:
 - Store name/contact: edit `STORE` in `app.js` and the header/footer in `index.html`
 - Colors/branding: edit CSS variables at the top of `styles.css`
 
+## Deploy (Render — recommended)
+This project includes `render.yaml` (Render Blueprint).
+
+1. Sign in at https://render.com (you can use GitHub login)
+2. Click **New → Blueprint**
+3. Connect/select repo: `adjeikingsford91-design/kings-and-queens-clothz-and-more`
+4. Click **Apply** — Render will publish the site at `https://kings-and-queens-clothz-and-more.onrender.com`
+5. Every push to `main` auto-deploys
+
+Alternative (manual Static Site):
+- **New → Static Site** → select the repo
+- **Build Command:** `echo "Static site"` (or leave blank)
+- **Publish Directory:** `.` (root)
+- Click **Create Static Site**
+
 ## Deploy (GitHub Pages)
 After pushing to GitHub:
 1. Open the repo **Settings → Pages**
