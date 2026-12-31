@@ -190,14 +190,33 @@ function isValidEmail(value) {
   return typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 }
 function normalizePhone(value) {
-  const digits = String(value || '').replace(/[^\d+]/g, '');
-  if (digits.startsWith('+233')) return '+' + digits.slice(4);
-  if (digits.startsWith('233') && digits.length === 12) return '+' + digits.slice(3);
-  if (digits.startsWith('0') && digits.length === 10) return '+233' + digits.slice(1);
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  const digits = raw.replace(/[^\d+]/g, '');
+  if (!digits) return '';
+  // +233XXXXXXXXX
+  if (digits.startsWith('+233')) {
+    const rest = digits.slice(4).replace(/\D/g, '');
+    return rest ? '+233' + rest : '';
+  }
+  // 233XXXXXXXXX
+  if (digits.startsWith('233') && digits.length >= 12) {
+    return '+233' + digits.slice(3, 12);
+  }
+  // 0XXXXXXXXX (local Ghana format)
+  if (digits.startsWith('0') && digits.length === 10) {
+    return '+233' + digits.slice(1);
+  }
+  // 9-digit local number without leading 0 (e.g. 241234567)
+  if (/^[235]\d{8}$/.test(digits)) {
+    return '+233' + digits;
+  }
   return digits;
 }
 function isValidGhanaPhone(value) {
-  return /^\+233[235]\d{8}$/.test(normalizePhone(value));
+  const n = normalizePhone(value);
+  if (!n) return false;
+  return /^\+233[235]\d{8}$/.test(n);
 }
 function cleanText(value, max = 200) {
   return String(value == null ? '' : value).trim().replace(/\s+/g, ' ').slice(0, max);

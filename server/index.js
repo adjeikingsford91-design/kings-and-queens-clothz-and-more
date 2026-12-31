@@ -150,6 +150,7 @@ app.post('/api/auth/register', mw.authLimiter, wrap(async (req, res) => {
   if (name.length < 2) return res.status(400).json({ error: 'Please enter your full name.' });
   if (!sec.isValidEmail(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
   if (phone && !sec.isValidGhanaPhone(phone)) return res.status(400).json({ error: 'Enter a valid Ghana phone number (e.g. 024 123 4567) or leave blank.' });
+  const phoneToStore = sec.isValidGhanaPhone(phone) ? sec.normalizePhone(phone) : '';
   const pwErr = sec.validatePassword(password);
   if (pwErr) return res.status(400).json({ error: pwErr });
 
@@ -164,7 +165,7 @@ app.post('/api/auth/register', mw.authLimiter, wrap(async (req, res) => {
   const inserted = await db.query(
     `INSERT INTO users (name, email, phone, password_hash, role, email_verified)
      VALUES ($1,$2,$3,$4,'customer',$5) RETURNING id, email, name, phone, role, email_verified, two_factor_enabled`,
-    [name, email, phone, passwordHash, emailVerified]
+    [name, email, phoneToStore, passwordHash, emailVerified]
   );
   const user = inserted.rows[0];
   await mw.logEvent('register', req, email);
