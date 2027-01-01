@@ -213,35 +213,6 @@
         "description": "Soft and supportive pillow for a comfortable night sleep. Choose your preferred size."
     },
     {
-        "id": "ad-021",
-        "name": "Luxury Plush Pillow",
-        "category": "pillows",
-        "price": 160,
-        "badge": "Premium",
-        "badgeClass": "badge-accent",
-        "colors": [
-            {
-                "name": "White",
-                "value": "#f5f3ef"
-            },
-            {
-                "name": "Champagne",
-                "value": "#eadfce"
-            },
-            {
-                "name": "Light Blue",
-                "value": "#d7e6f3"
-            }
-        ],
-        "sizes": [
-            "Standard",
-            "Queen",
-            "King"
-        ],
-        "image": "https://images.unsplash.com/photo-1631049552057-403cdb8f0658?q=80&w=1200&auto=format&fit=crop",
-        "description": "A plush, hotel-style pillow with extra comfort. Great for restful sleep and a neat bedroom look."
-    },
-    {
         "id": "ad-030",
         "name": "Comfy Lounge Dress",
         "category": "comfy-dress",
@@ -275,41 +246,6 @@
         ],
         "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=1200&auto=format&fit=crop",
         "description": "A relaxed, comfy dress you can wear at home or out. Easy fit, soft feel, and beautiful colors."
-    },
-    {
-        "id": "ad-031",
-        "name": "Everyday Easy Comfy Dress",
-        "category": "comfy-dress",
-        "price": 230,
-        "badge": "New",
-        "badgeClass": "badge-accent",
-        "colors": [
-            {
-                "name": "Cream",
-                "value": "#efe6d8"
-            },
-            {
-                "name": "Olive",
-                "value": "#8a8a6a"
-            },
-            {
-                "name": "Brown",
-                "value": "#8a6a52"
-            },
-            {
-                "name": "Rose",
-                "value": "#d8a0a8"
-            }
-        ],
-        "sizes": [
-            "S",
-            "M",
-            "L",
-            "XL",
-            "XXL"
-        ],
-        "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop",
-        "description": "An easy everyday comfy dress with a loose, breathable fit. Perfect for relaxing and casual outings."
     },
     {
         "id": "ad-040",
@@ -409,34 +345,6 @@
         ],
         "image": "https://images.unsplash.com/photo-1600369672770-985fd30004eb?q=80&w=1200&auto=format&fit=crop",
         "description": "Soft, absorbent bath towel for everyday comfort. Pick your color and size."
-    },
-    {
-        "id": "ad-051",
-        "name": "Family Towel Pack",
-        "category": "towels",
-        "price": 280,
-        "badge": "Value Pack",
-        "badgeClass": "",
-        "colors": [
-            {
-                "name": "Mixed Neutrals",
-                "value": "#d8c4a8"
-            },
-            {
-                "name": "White",
-                "value": "#f5f3ef"
-            },
-            {
-                "name": "Blue Mix",
-                "value": "#9ec5e8"
-            }
-        ],
-        "sizes": [
-            "3 Pieces",
-            "5 Pieces"
-        ],
-        "image": "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?q=80&w=1200&auto=format&fit=crop",
-        "description": "A value towel pack for the whole family. Soft, absorbent, and available in beautiful color sets."
     }
 ];
 
