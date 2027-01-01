@@ -326,6 +326,76 @@
         "description": "A relaxed, comfy dress you can wear at home or out. Easy fit, soft feel, and beautiful colors."
     },
     {
+        "id": "ad-031",
+        "name": "Soft Home Comfy Dress",
+        "category": "comfy-dress",
+        "price": 230,
+        "badge": "New",
+        "badgeClass": "badge-accent",
+        "colors": [
+            {
+                "name": "Cream",
+                "value": "#efe6d8"
+            },
+            {
+                "name": "Olive",
+                "value": "#8a8a6a"
+            },
+            {
+                "name": "Rose",
+                "value": "#d8a0a8"
+            },
+            {
+                "name": "Brown",
+                "value": "#8a6a52"
+            }
+        ],
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop",
+        "description": "A soft, loose comfy dress for relaxing at home or stepping out. Easy fit and beautiful colors."
+    },
+    {
+        "id": "ad-032",
+        "name": "Relaxed Weekend Comfy Dress",
+        "category": "comfy-dress",
+        "price": 260,
+        "badge": "Popular",
+        "badgeClass": "",
+        "colors": [
+            {
+                "name": "Blue",
+                "value": "#7ea6c9"
+            },
+            {
+                "name": "Peach",
+                "value": "#efc3b2"
+            },
+            {
+                "name": "Black",
+                "value": "#2a2a2a"
+            },
+            {
+                "name": "Lilac",
+                "value": "#c7bfd6"
+            }
+        ],
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1200&auto=format&fit=crop",
+        "description": "A relaxed weekend dress with a comfy fit. Light, breathable, and easy to wear all day."
+    },
+    {
         "id": "ad-040",
         "name": "Night Wear Set",
         "category": "nightwear",
@@ -392,6 +462,41 @@
         "description": "Cozy sleepwear set made for comfort. Light, soft, and perfect for bedtime."
     },
     {
+        "id": "ad-042",
+        "name": "Silky Night Wear",
+        "category": "nightwear",
+        "price": 260,
+        "badge": "Luxe",
+        "badgeClass": "",
+        "colors": [
+            {
+                "name": "Wine",
+                "value": "#7a3a4a"
+            },
+            {
+                "name": "Champagne",
+                "value": "#eadfce"
+            },
+            {
+                "name": "Black",
+                "value": "#2a2a2a"
+            },
+            {
+                "name": "Navy",
+                "value": "#2f3a4a"
+            }
+        ],
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+        ],
+        "image": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?q=80&w=1200&auto=format&fit=crop",
+        "description": "Smooth silky night wear for a comfortable and elegant night rest. Soft feel on the skin."
+    },
+    {
         "id": "ad-050",
         "name": "Soft Bath Towel",
         "category": "towels",
@@ -423,6 +528,70 @@
         ],
         "image": "https://images.unsplash.com/photo-1600369672770-985fd30004eb?q=80&w=1200&auto=format&fit=crop",
         "description": "Soft, absorbent bath towel for everyday comfort. Pick your color and size."
+    },
+    {
+        "id": "ad-051",
+        "name": "Premium Hand Towel",
+        "category": "towels",
+        "price": 80,
+        "badge": "New",
+        "badgeClass": "badge-accent",
+        "colors": [
+            {
+                "name": "White",
+                "value": "#f5f3ef"
+            },
+            {
+                "name": "Cream",
+                "value": "#efe6d8"
+            },
+            {
+                "name": "Blue",
+                "value": "#7ea6c9"
+            },
+            {
+                "name": "Pink",
+                "value": "#e7b7c2"
+            }
+        ],
+        "sizes": [
+            "Small",
+            "Medium"
+        ],
+        "image": "https://images.unsplash.com/photo-1600369672770-985fd30004eb?q=80&w=1200&auto=format&fit=crop",
+        "description": "Soft hand towel, gentle and absorbent. Perfect for everyday use in beautiful colors."
+    },
+    {
+        "id": "ad-052",
+        "name": "Large Bath Towel",
+        "category": "towels",
+        "price": 180,
+        "badge": "Popular",
+        "badgeClass": "",
+        "colors": [
+            {
+                "name": "White",
+                "value": "#f5f3ef"
+            },
+            {
+                "name": "Grey",
+                "value": "#9a9a9a"
+            },
+            {
+                "name": "Brown",
+                "value": "#8a6a52"
+            },
+            {
+                "name": "Teal",
+                "value": "#2f8f8b"
+            }
+        ],
+        "sizes": [
+            "Large",
+            "Extra Large"
+        ],
+        "image": "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?q=80&w=1200&auto=format&fit=crop",
+        "description": "Large, fluffy bath towel with great absorbency. Wrap yourself in comfort after every bath."
     }
 ];
 
@@ -787,13 +956,22 @@
   function isCollectionProduct(product) {
     if (!product) return false;
     var cat = String(product.category || '').toLowerCase();
-    return cat === 'bedsheets' || cat === 'pillows';
+    return cat === 'bedsheets' || cat === 'pillows' || cat === 'comfy-dress' || cat === 'nightwear' || cat === 'towels';
   }
 
   function collectionMeta(category) {
     var cat = String(category || '').toLowerCase();
     if (cat === 'pillows') {
       return { eyebrow: 'Pillows Collection', title: 'Choose your pillow', lead: 'Browse our pillows below. Tap one you like to select size, color, and add it to your bag.', itemLabel: 'Pillow', cta: 'Select this pillow' };
+    }
+    if (cat === 'comfy-dress') {
+      return { eyebrow: 'Comfy Dresses Collection', title: 'Choose your comfy dress', lead: 'Browse our comfy dresses below. Tap one you like to select size, color, and add it to your bag.', itemLabel: 'Comfy Dress', cta: 'Select this dress' };
+    }
+    if (cat === 'nightwear') {
+      return { eyebrow: 'Night Wear Collection', title: 'Choose your night wear', lead: 'Browse our night wear below. Tap one you like to select size, color, and add it to your bag.', itemLabel: 'Night Wear', cta: 'Select this night wear' };
+    }
+    if (cat === 'towels') {
+      return { eyebrow: 'Towels Collection', title: 'Choose your towel', lead: 'Browse our towels below. Tap one you like to select size, color, and add it to your bag.', itemLabel: 'Towel', cta: 'Select this towel' };
     }
     return { eyebrow: 'Bedsheets Collection', title: 'Choose your bedsheet', lead: 'Browse our colorful bedsheets below. Tap one you like to select size, color, and add it to your bag.', itemLabel: 'Bedsheet', cta: 'Select this bedsheet' };
   }
