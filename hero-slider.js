@@ -3,14 +3,14 @@
   'use strict';
 
   var SLIDES = [
-    { label: 'Bestseller', title: "Premium Colorful Bedsheets", price: 'GHS 320', text: "Bright, soft & cozy for your bedroom" },
-    { label: 'Popular', title: "Plain Bedsheets", price: 'GHS 280', text: "Simple solid colors, many options" },
-    { label: 'Comfort', title: "Premium Colorful Pillows", price: 'GHS 120', text: "Soft pillows for a comfortable sleep" },
-    { label: 'New', title: "Floral Colorful Duvet Set", price: 'GHS 340', text: "Fresh floral style for a cozy bedroom" },
-    { label: 'Comfy', title: "Soft Home Comfy Dress", price: 'GHS 230', text: "Easy fit for home and outings" },
-    { label: 'Night Wear', title: "Night Wear Set", price: 'GHS 220', text: "Soft sleepwear for a good rest" },
-    { label: 'Essentials', title: "Soft Bath Towel", price: 'GHS 150', text: "Absorbent and gentle on skin" },
-    { label: 'Cozy', title: "Cozy Sleepwear Set", price: 'GHS 240', text: "Light, soft, and perfect for bedtime" }
+    { label: 'Bestseller', title: "Premium Colorful Bedsheets", price: 'GHS 320', text: "Bright, soft & cozy for your bedroom", productId: 'ad-001' },
+    { label: 'Popular', title: "Plain Bedsheets", price: 'GHS 280', text: "Simple solid colors, many options", productId: 'ad-010' },
+    { label: 'Comfort', title: "Premium Colorful Pillows", price: 'GHS 120', text: "Soft pillows for a comfortable sleep", productId: 'ad-020' },
+    { label: 'New', title: "Floral Colorful Duvet Set", price: 'GHS 340', text: "Fresh floral style for a cozy bedroom", productId: 'ad-002' },
+    { label: 'Comfy', title: "Soft Home Comfy Dress", price: 'GHS 230', text: "Easy fit for home and outings", productId: 'ad-031' },
+    { label: 'Night Wear', title: "Night Wear Set", price: 'GHS 220', text: "Soft sleepwear for a good rest", productId: 'ad-040' },
+    { label: 'Essentials', title: "Soft Bath Towel", price: 'GHS 150', text: "Absorbent and gentle on skin", productId: 'ad-050' },
+    { label: 'Cozy', title: "Cozy Sleepwear Set", price: 'GHS 240', text: "Light, soft, and perfect for bedtime", productId: 'ad-041' }
   ];
   var INTERVAL_MS = 5500;
 
@@ -78,6 +78,8 @@
     if (titleEl) titleEl.textContent = s.title;
     if (priceEl) priceEl.textContent = s.price;
     if (textEl) textEl.textContent = s.text;
+    var shopBtn = document.getElementById('heroShopBtn');
+    if (shopBtn && s.productId) shopBtn.setAttribute('data-product-id', s.productId);
     animateCaption(badge);
     animateCaption(floatNote);
   }
@@ -115,8 +117,34 @@
 
   var prev = document.getElementById('heroPrev');
   var next = document.getElementById('heroNext');
-  if (prev) prev.addEventListener('click', function () { goTo(current - 1); restart(); });
-  if (next) next.addEventListener('click', function () { goTo(current + 1); restart(); });
+  var shopBtnEl = document.getElementById('heroShopBtn');
+  if (prev) prev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); goTo(current - 1); restart(); });
+  if (next) next.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); goTo(current + 1); restart(); });
+
+  function openCurrentProduct() {
+    var s = SLIDES[current];
+    if (!s || !s.productId) return;
+    if (window.KQStore && typeof window.KQStore.openProduct === 'function') {
+      window.KQStore.openProduct(s.productId);
+    } else {
+      window.location.hash = '#shop';
+    }
+  }
+
+  if (shopBtnEl) {
+    shopBtnEl.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openCurrentProduct();
+    });
+  }
+
+  // Clicking the front hero image opens that product
+  card.addEventListener('click', function (e) {
+    if (e.target.closest('.hero-arrow') || e.target.closest('.hero-dot') || e.target.closest('#heroShopBtn')) return;
+    var slide = e.target.closest('.hero-slide.is-active');
+    if (slide) openCurrentProduct();
+  });
 
   card.addEventListener('mouseenter', pause);
   card.addEventListener('mouseleave', resume);

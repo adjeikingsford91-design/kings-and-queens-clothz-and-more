@@ -1699,6 +1699,7 @@
       getOrders: function () {
         try { return JSON.parse(localStorage.getItem('kq_orders') || localStorage.getItem('adora_orders') || '[]'); } catch (e) { return []; }
       },
+      openProduct: function (productId) { openProductModal(productId); },
       config: STORE
     };
   }

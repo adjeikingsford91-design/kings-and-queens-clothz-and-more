@@ -198,3 +198,35 @@
   }
   .hero-progress.running span { animation: none; width: 100%; }
 }
+
+/* Make hero slide clickable + visible CTA */
+.hero-slide.is-active { cursor: pointer; }
+.hero-shop-btn {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.55);
+  background: rgba(255,255,255,.16);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.hero-shop-btn:hover,
+.hero-shop-btn:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.26);
+  border-color: rgba(255,255,255,.85);
+  outline: none;
+}
+.hero-card-badge { pointer-events: auto; }
+@media (max-width: 640px) {
+  .hero-shop-btn { padding: 9px 12px; font-size: 11px; }
+}
