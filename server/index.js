@@ -776,26 +776,20 @@ async function bootstrap() {
     }
     console.log(`Seeded ${seed.length} products.`);
   } else {
-    // Add any missing catalog items (keeps existing/admin-edited products intact)
+    // Sync catalog to the current storefront seed (keeps this small shop's catalog consistent)
     for (const p of seed) {
       await db.query(
         `INSERT INTO products (id, name, category, price, badge, badge_class, sizes, colors, image, description)
          VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10)
-         ON CONFLICT (id) DO NOTHING`,
+         ON CONFLICT (id) DO UPDATE SET
+           name = EXCLUDED.name, category = EXCLUDED.category, price = EXCLUDED.price,
+           badge = EXCLUDED.badge, badge_class = EXCLUDED.badge_class, sizes = EXCLUDED.sizes,
+           colors = EXCLUDED.colors, image = EXCLUDED.image, description = EXCLUDED.description`,
         [p.id, p.name, p.category, p.price, p.badge, p.badgeClass, JSON.stringify(p.sizes), JSON.stringify(p.colors), p.image, p.description]
       );
     }
-    // Refresh featured bedsheet items (renamed/merged catalog entries)
-    for (const p of seed.filter(x => ['ad-001','ad-010'].includes(x.id))) {
-      await db.query(
-        `UPDATE products SET name=$2, category=$3, price=$4, badge=$5, badge_class=$6, sizes=$7::jsonb,
-         colors=$8::jsonb, image=$9, description=$10
-         WHERE id=$1`,
-        [p.id, p.name, p.category, p.price, p.badge, p.badgeClass, JSON.stringify(p.sizes), JSON.stringify(p.colors), p.image, p.description]
-      );
-    }
-    // Remove old bedsheet entries that were merged into the main plain bedsheets product
-    await db.query(`DELETE FROM products WHERE id = ANY($1::text[])`, [['ad-009','ad-012']]);
+    const keepIds = seed.map(p => p.id);
+    await db.query(`DELETE FROM products WHERE NOT (id = ANY($1::text[]))`, [keepIds]);
   }
 
   // Periodic cleanup of expired sessions/challenges/tokens

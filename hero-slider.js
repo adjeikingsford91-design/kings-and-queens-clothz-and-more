@@ -3,12 +3,12 @@
   'use strict';
 
   var SLIDES = [
-    { label: 'New Collection', title: 'The Accra Edit',   price: 'GHS 280', text: 'Quality fabrics, tailored fit' },
-    { label: 'Featured Dress', title: 'Efua Maxi Dress',  price: 'GHS 450', text: 'Flowy, feminine, effortless' },
-    { label: 'Bestseller',     title: 'Colorful Bedsheets', price: 'From GHS 280', text: 'Soft, bright & cozy bedroom picks' },
-    { label: 'Evening Edit',   title: 'Serwaa Evening',   price: 'GHS 520', text: 'Made for special occasions' },
-    { label: 'Workwear',       title: 'Kesi Midi Dress',  price: 'GHS 380', text: 'Clean lines, polished fit' },
-    { label: 'Luxe Pick',      title: 'Maame Satin Maxi', price: 'GHS 480', text: 'Satin glow, beautiful movement' }
+    { label: 'Bestseller', title: 'Colorful Bedsheets', price: 'GHS 320', text: 'Bright, soft & cozy for your bedroom' },
+    { label: 'Popular',    title: 'Plain Bedsheets',    price: 'GHS 280', text: 'Simple solid colors, many options' },
+    { label: 'Comfort',    title: 'Soft Pillows',       price: 'From GHS 120', text: 'Rest easy every night' },
+    { label: 'Relaxed',    title: 'Comfy Dresses',      price: 'From GHS 230', text: 'Easy fit for home and outings' },
+    { label: 'Night Time', title: 'Night Wear',         price: 'From GHS 220', text: 'Soft sleepwear for a good rest' },
+    { label: 'Essentials', title: 'Soft Towels',        price: 'From GHS 150', text: 'Absorbent and gentle on skin' }
   ];
   var INTERVAL_MS = 5500;
 
