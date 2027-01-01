@@ -672,9 +672,57 @@
   // ===========================
   // PRODUCT MODAL
   // ===========================
-  function openProductModal(productId) {
+  function isBedsheetProduct(product) {
+    return product && String(product.category || '').toLowerCase() === 'bedsheets';
+  }
+
+  function renderBedsheetsCollection() {
+    var grid = $('bedsheetsGrid');
+    if (!grid) return;
+    var items = PRODUCTS.filter(function (p) { return isBedsheetProduct(p); });
+    if (!items.length) {
+      grid.innerHTML = '<p class="empty-state">No bedsheets available right now. Please check back soon.</p>';
+      return;
+    }
+    grid.innerHTML = items.map(function (p) {
+      var colors = (p.colors || []).slice(0, 5).map(function (c) {
+        return '<span class="product-color-dot" style="background:' + escapeHtml(c.value) + '" title="' + escapeHtml(c.name) + '"></span>';
+      }).join('');
+      return '' +
+        '<button type="button" class="collection-card" data-collection-pick="' + escapeHtml(p.id) + '">' +
+          '<img class="collection-card-img" src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />' +
+          '<div class="collection-card-body">' +
+            '<p class="collection-card-cat">Bedsheet</p>' +
+            '<h3 class="collection-card-name">' + escapeHtml(p.name) + '</h3>' +
+            '<p class="collection-card-price">' + formatMoney(p.price) + '</p>' +
+            '<div class="product-colors" aria-label="Available colors">' + colors + '</div>' +
+            '<span class="collection-card-cta">Select this bedsheet</span>' +
+          '</div>' +
+        '</button>';
+    }).join('');
+  }
+
+  function openBedsheetsCollection(preselectId) {
+    renderBedsheetsCollection();
+    openModal('bedsheetsModal');
+    if (preselectId) {
+      var el = document.querySelector('[data-collection-pick="' + preselectId + '"]');
+      if (el && el.scrollIntoView) {
+        try { el.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      }
+    }
+  }
+
+  function openProductModal(productId, options) {
     var product = getProductById(productId);
     if (!product) return;
+    options = options || {};
+
+    // Bedsheets: show the collection first so customers can compare & choose
+    if (isBedsheetProduct(product) && !options.fromCollection) {
+      openBedsheetsCollection(product.id);
+      return;
+    }
 
     currentProduct = product;
     selectedSize = null;
@@ -1372,6 +1420,23 @@
     $('productModalClose').addEventListener('click', function () { closeModal('productModal'); });
     $('productModalBackdrop').addEventListener('click', function () { closeModal('productModal'); });
 
+    // Bedsheets collection modal
+    var bedsheetsClose = $('bedsheetsClose');
+    var bedsheetsBackdrop = $('bedsheetsBackdrop');
+    var bedsheetsGrid = $('bedsheetsGrid');
+    if (bedsheetsClose) bedsheetsClose.addEventListener('click', function () { closeModal('bedsheetsModal'); });
+    if (bedsheetsBackdrop) bedsheetsBackdrop.addEventListener('click', function () { closeModal('bedsheetsModal'); });
+    if (bedsheetsGrid) {
+      bedsheetsGrid.addEventListener('click', function (e) {
+        var pick = e.target.closest('[data-collection-pick]');
+        if (!pick) return;
+        e.preventDefault();
+        var id = pick.getAttribute('data-collection-pick');
+        closeModal('bedsheetsModal');
+        openProductModal(id, { fromCollection: true });
+      });
+    }
+
     $('sizeOptions').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-size]');
       if (!btn) return;
@@ -1483,6 +1548,7 @@
         if ($('successModal').classList.contains('open')) { closeModal('successModal'); return; }
         if ($('checkoutModal').classList.contains('open')) { closeModal('checkoutModal'); return; }
         if ($('productModal').classList.contains('open')) { closeModal('productModal'); return; }
+        if ($('bedsheetsModal') && $('bedsheetsModal').classList.contains('open')) { closeModal('bedsheetsModal'); return; }
         if ($('cartDrawer').classList.contains('open')) { closeCart(); return; }
         if (mainNav && mainNav.classList.contains('open')) {
           mainNav.classList.remove('open');
@@ -1495,6 +1561,7 @@
       if ($('successModal').classList.contains('open')) { trapFocus(e, $('successModal')); return; }
       if ($('checkoutModal').classList.contains('open')) { trapFocus(e, $('checkoutModal')); return; }
       if ($('productModal').classList.contains('open')) { trapFocus(e, $('productModal')); return; }
+      if ($('bedsheetsModal') && $('bedsheetsModal').classList.contains('open')) { trapFocus(e, $('bedsheetsModal')); return; }
       if ($('cartDrawer').classList.contains('open')) { trapFocus(e, $('cartDrawer')); return; }
     });
   }
