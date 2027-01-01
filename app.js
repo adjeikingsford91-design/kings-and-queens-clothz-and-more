@@ -20,9 +20,9 @@
     phone: '+233248394592',
     phoneDisplay: '+233 24 839 4592',
     email: 'adjeikingsford91@gmail.com',
-    location: 'Ablekuma & UCC Campus, Accra, Ghana',
+    location: 'Ablekuma, Agape Park, Greater Accra, Ghana',
     whatsapp: 'https://wa.me/233248394592',
-    pickupLocations: ['Ablekuma', 'UCC Campus']
+    pickupLocations: ['Ablekuma, Agape Park']
   };
 
   // Add your Paystack public key to enable real Mobile Money checkout.
