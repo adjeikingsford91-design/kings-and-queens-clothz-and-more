@@ -185,7 +185,7 @@
     },
     {
         "id": "ad-020",
-        "name": "Soft Comfort Pillow",
+        "name": "Premium Colorful Pillows",
         "category": "pillows",
         "price": 120,
         "badge": "Bestseller",
@@ -202,6 +202,22 @@
             {
                 "name": "Grey",
                 "value": "#bfc3c7"
+            },
+            {
+                "name": "Sky Blue",
+                "value": "#9ec5e8"
+            },
+            {
+                "name": "Peach",
+                "value": "#efc3b2"
+            },
+            {
+                "name": "Rose",
+                "value": "#d86c8a"
+            },
+            {
+                "name": "Navy",
+                "value": "#2f3a4a"
             }
         ],
         "sizes": [
@@ -210,7 +226,69 @@
             "King"
         ],
         "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?q=80&w=1200&auto=format&fit=crop",
-        "description": "Soft and supportive pillow for a comfortable night sleep. Choose your preferred size."
+        "description": "Soft, colorful premium pillows for a comfortable night sleep. Choose your favorite color and size."
+    },
+    {
+        "id": "ad-021",
+        "name": "Plain Comfort Pillow",
+        "category": "pillows",
+        "price": 100,
+        "badge": "Popular",
+        "badgeClass": "",
+        "colors": [
+            {
+                "name": "White",
+                "value": "#f5f3ef"
+            },
+            {
+                "name": "Cream",
+                "value": "#efe6d8"
+            },
+            {
+                "name": "Grey",
+                "value": "#b8b8b8"
+            },
+            {
+                "name": "Navy",
+                "value": "#2f3a4a"
+            }
+        ],
+        "sizes": [
+            "Standard",
+            "Queen",
+            "King"
+        ],
+        "image": "https://images.unsplash.com/photo-1631049552057-403cdb8f0658?q=80&w=1200&auto=format&fit=crop",
+        "description": "Simple plain pillow in solid colors. Soft support and a neat look for any bedroom."
+    },
+    {
+        "id": "ad-022",
+        "name": "Soft Pattern Pillow",
+        "category": "pillows",
+        "price": 130,
+        "badge": "New",
+        "badgeClass": "badge-accent",
+        "colors": [
+            {
+                "name": "Blue Pattern",
+                "value": "#6f9fc6"
+            },
+            {
+                "name": "Pink Pattern",
+                "value": "#e7b7c2"
+            },
+            {
+                "name": "Green Pattern",
+                "value": "#7fa87a"
+            }
+        ],
+        "sizes": [
+            "Standard",
+            "Queen",
+            "King"
+        ],
+        "image": "https://images.unsplash.com/photo-1592789705501-f9ae4278a9c9?q=80&w=1200&auto=format&fit=crop",
+        "description": "Soft patterned pillow to add style and comfort to your bed. Choose your design and size."
     },
     {
         "id": "ad-030",
@@ -706,16 +784,35 @@
   // ===========================
   // PRODUCT MODAL
   // ===========================
-  function isBedsheetProduct(product) {
-    return product && String(product.category || '').toLowerCase() === 'bedsheets';
+  function isCollectionProduct(product) {
+    if (!product) return false;
+    var cat = String(product.category || '').toLowerCase();
+    return cat === 'bedsheets' || cat === 'pillows';
   }
 
-  function renderBedsheetsCollection() {
-    var grid = $('bedsheetsGrid');
+  function collectionMeta(category) {
+    var cat = String(category || '').toLowerCase();
+    if (cat === 'pillows') {
+      return { eyebrow: 'Pillows Collection', title: 'Choose your pillow', lead: 'Browse our pillows below. Tap one you like to select size, color, and add it to your bag.', itemLabel: 'Pillow', cta: 'Select this pillow' };
+    }
+    return { eyebrow: 'Bedsheets Collection', title: 'Choose your bedsheet', lead: 'Browse our colorful bedsheets below. Tap one you like to select size, color, and add it to your bag.', itemLabel: 'Bedsheet', cta: 'Select this bedsheet' };
+  }
+
+  function renderCategoryCollection(category) {
+    var grid = bedsheetsGrid;
     if (!grid) return;
-    var items = PRODUCTS.filter(function (p) { return isBedsheetProduct(p); });
+    var cat = String(category || '').toLowerCase();
+    var meta = collectionMeta(cat);
+    var items = PRODUCTS.filter(function (p) { return String(p.category || '').toLowerCase() === cat; });
+    var title = bedsheetsModalTitle;
+    var eyebrow = document.querySelector('#bedsheetsModal .eyebrow');
+    var lead = document.querySelector('#bedsheetsModal .checkout-lead');
+    if (title) title.textContent = meta.title;
+    if (eyebrow) eyebrow.innerHTML = '<span class="eyebrow-line"></span>' + escapeHtml(meta.eyebrow);
+    if (lead) lead.textContent = meta.lead;
+
     if (!items.length) {
-      grid.innerHTML = '<p class="empty-state">No bedsheets available right now. Please check back soon.</p>';
+      grid.innerHTML = '<p class="empty-state">No items available right now. Please check back soon.</p>';
       return;
     }
     grid.innerHTML = items.map(function (p) {
@@ -726,18 +823,18 @@
         '<button type="button" class="collection-card" data-collection-pick="' + escapeHtml(p.id) + '">' +
           '<img class="collection-card-img" src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />' +
           '<div class="collection-card-body">' +
-            '<p class="collection-card-cat">Bedsheet</p>' +
+            '<p class="collection-card-cat">' + escapeHtml(meta.itemLabel) + '</p>' +
             '<h3 class="collection-card-name">' + escapeHtml(p.name) + '</h3>' +
             '<p class="collection-card-price">' + formatMoney(p.price) + '</p>' +
             '<div class="product-colors" aria-label="Available colors">' + colors + '</div>' +
-            '<span class="collection-card-cta">Select this bedsheet</span>' +
+            '<span class="collection-card-cta">' + escapeHtml(meta.cta) + '</span>' +
           '</div>' +
         '</button>';
     }).join('');
   }
 
-  function openBedsheetsCollection(preselectId) {
-    renderBedsheetsCollection();
+  function openCategoryCollection(category, preselectId) {
+    renderCategoryCollection(category);
     openModal('bedsheetsModal');
     if (preselectId) {
       var el = document.querySelector('[data-collection-pick="' + preselectId + '"]');
@@ -752,9 +849,9 @@
     if (!product) return;
     options = options || {};
 
-    // Bedsheets: show the collection first so customers can compare & choose
-    if (isBedsheetProduct(product) && !options.fromCollection) {
-      openBedsheetsCollection(product.id);
+    // For categories with multiple options (bedsheets/pillows), show collection first
+    if (isCollectionProduct(product) && !options.fromCollection) {
+      openCategoryCollection(product.category, product.id);
       return;
     }
 
@@ -763,15 +860,15 @@
     selectedColor = product.colors && product.colors.length ? product.colors[0] : { name: 'Default', value: '#cccccc' };
     selectedQty = 1;
 
-    $('productModalImage').src = product.image;
-    $('productModalImage').alt = product.name;
-    $('productModalCategory').textContent = product.category;
-    $('productModalTitle').textContent = product.name;
-    $('productModalPrice').textContent = formatMoney(product.price);
-    $('productModalDesc').textContent = product.description;
-    $('productModalNote').textContent = '';
-    $('productModalNote').className = 'product-modal-note';
-    $('qtyInput').value = '1';
+    productModalImage.src = product.image;
+    productModalImage.alt = product.name;
+    productModalCategory.textContent = product.category;
+    productModalTitle.textContent = product.name;
+    productModalPrice.textContent = formatMoney(product.price);
+    productModalDesc.textContent = product.description;
+    productModalNote.textContent = '';
+    productModalNote.className = 'product-modal-note';
+    qtyInput.value = '1';
 
     renderSizeOptions(product);
     renderColorOptions(product);
