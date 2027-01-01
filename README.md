@@ -1,4 +1,4 @@
-﻿# Kings and Queens Clothz and More (Ghana)
+﻿# Empire Homes and Beddings (Ghana)
 
 Professional, mobile-friendly dress shop with **animated hero dress slider**, cart, Guest or secure account checkout, **Mobile Money (Paystack)**, customer accounts with 2FA, and an admin dashboard.
 

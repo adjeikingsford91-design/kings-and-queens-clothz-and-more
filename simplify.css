@@ -494,3 +494,19 @@
   .collection-grid { grid-template-columns: 1fr; }
   .collection-card-name { font-size: 20px; }
 }
+
+/* Animated brand name (hero) */
+.brand-animate-text {
+  display: inline-block;
+  animation: brandFadeInOut 3.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+@keyframes brandFadeInOut {
+  0%   { opacity: 0; transform: translateY(8px); letter-spacing: 0.08em; }
+  15%  { opacity: 1; transform: translateY(0); letter-spacing: 0.02em; }
+  70%  { opacity: 1; transform: translateY(0); letter-spacing: 0.02em; }
+  100% { opacity: 0; transform: translateY(-8px); letter-spacing: 0.08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-animate-text { animation: none; opacity: 1; transform: none; }
+}

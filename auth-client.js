@@ -1,4 +1,4 @@
-/* Shared secure API client (CSRF + credentials) for Kings and Queens pages. */
+/* Shared secure API client (CSRF + credentials) for Empire Homes and Beddings pages. */
 (function () {
   'use strict';
 

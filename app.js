@@ -1,5 +1,5 @@
 ﻿/**
- * KINGS AND QUEENS CLOTHZ AND MORE - Storefront Script
+ * EMPIRE HOMES AND BEDDINGS - Storefront Script
  * ----------------------------------------------------
  * Professional dress shop (Ghana) with cart + Mobile Money checkout.
  *
@@ -15,7 +15,7 @@
   // CONFIG
   // ===========================
   var STORE = {
-    name: 'Kings and Queens Clothz and More',
+    name: 'Empire Homes and Beddings',
     currency: 'GHS',
     phone: '+233248394592',
     phoneDisplay: '+233 24 839 4592',
@@ -1603,7 +1603,7 @@
         }
 
         // Build a WhatsApp link as a convenient "send"
-        var text = 'Hello Kings and Queens Clothz and More, my name is ' + name + ' (' + phone + '). ' + message;
+        var text = 'Hello Empire Homes and Beddings, my name is ' + name + ' (' + phone + '). ' + message;
         var wa = STORE.whatsapp + '?text=' + encodeURIComponent(text);
 
         note.textContent = 'Thank you! Opening WhatsApp so you can send your message...';
