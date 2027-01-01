@@ -229,35 +229,6 @@
         "description": "Soft, colorful premium pillows for a comfortable night sleep. Choose your favorite color and size."
     },
     {
-        "id": "ad-022",
-        "name": "Soft Pattern Pillow",
-        "category": "pillows",
-        "price": 130,
-        "badge": "New",
-        "badgeClass": "badge-accent",
-        "colors": [
-            {
-                "name": "Blue Pattern",
-                "value": "#6f9fc6"
-            },
-            {
-                "name": "Pink Pattern",
-                "value": "#e7b7c2"
-            },
-            {
-                "name": "Green Pattern",
-                "value": "#7fa87a"
-            }
-        ],
-        "sizes": [
-            "Standard",
-            "Queen",
-            "King"
-        ],
-        "image": "https://images.unsplash.com/photo-1592789705501-f9ae4278a9c9?q=80&w=1200&auto=format&fit=crop",
-        "description": "Soft patterned pillow to add style and comfort to your bed. Choose your design and size."
-    },
-    {
         "id": "ad-031",
         "name": "Soft Home Comfy Dress",
         "category": "comfy-dress",
