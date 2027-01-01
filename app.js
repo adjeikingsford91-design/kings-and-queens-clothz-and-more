@@ -112,6 +112,102 @@
       description: 'Classic plain bedsheets in rich colors. Comfortable, neat, and easy to style in any room.'
     },
     {
+      id: 'ad-011',
+      name: 'Blue Pattern Bedsheet Set',
+      category: 'bedsheets',
+      price: 330,
+      badge: 'New',
+      badgeClass: 'badge-accent',
+      colors: [
+        { name: 'Blue', value: '#4f83c2' },
+        { name: 'Navy', value: '#2f3a4a' },
+        { name: 'White', value: '#eef2f7' }
+      ],
+      sizes: ['Double', 'Queen', 'King'],
+      image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?q=80&w=1200&auto=format&fit=crop',
+      description: 'Cool blue patterned bedsheets that give your room a calm, fresh look. Soft feel and easy to wash.'
+    },
+    {
+      id: 'ad-012',
+      name: 'Blush Pink Bedsheet Set',
+      category: 'bedsheets',
+      price: 300,
+      badge: 'Popular',
+      badgeClass: '',
+      colors: [
+        { name: 'Blush Pink', value: '#e7b7c2' },
+        { name: 'Cream', value: '#efe6d8' },
+        { name: 'Grey', value: '#b8b8b8' }
+      ],
+      sizes: ['Single', 'Double', 'Queen', 'King'],
+      image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop',
+      description: 'Beautiful blush pink bedsheets for a warm and cozy bedroom. Available in multiple sizes.'
+    },
+    {
+      id: 'ad-013',
+      name: 'Green Leaf Bedsheet Set',
+      category: 'bedsheets',
+      price: 340,
+      badge: 'Fresh',
+      badgeClass: '',
+      colors: [
+        { name: 'Green', value: '#7fa87a' },
+        { name: 'White', value: '#f3f0ea' },
+        { name: 'Yellow', value: '#e6d27a' }
+      ],
+      sizes: ['Double', 'Queen', 'King'],
+      image: 'https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?q=80&w=1200&auto=format&fit=crop',
+      description: 'Fresh green leaf design bedsheets that bring life to your space. Smooth, comfortable, and colorful.'
+    },
+    {
+      id: 'ad-014',
+      name: 'Royal Purple Bedsheet Set',
+      category: 'bedsheets',
+      price: 360,
+      badge: 'Luxe',
+      badgeClass: '',
+      colors: [
+        { name: 'Purple', value: '#7b5ea7' },
+        { name: 'Lilac', value: '#c7bfd6' },
+        { name: 'Silver', value: '#cfcfcf' }
+      ],
+      sizes: ['Queen', 'King'],
+      image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=1200&auto=format&fit=crop',
+      description: 'Rich royal purple bedsheets for a premium bedroom look. Soft texture with beautiful color options.'
+    },
+    {
+      id: 'ad-015',
+      name: 'Orange Sunset Bedsheet Set',
+      category: 'bedsheets',
+      price: 310,
+      badge: 'Hot',
+      badgeClass: 'badge-accent',
+      colors: [
+        { name: 'Orange', value: '#e28a4a' },
+        { name: 'Yellow', value: '#f0c96a' },
+        { name: 'Brown', value: '#8a5a3a' }
+      ],
+      sizes: ['Double', 'Queen', 'King'],
+      image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop',
+      description: 'Bright sunset colors to make your bedroom pop. Comfortable fabric in sizes for every bed.'
+    },
+    {
+      id: 'ad-016',
+      name: 'Classic Striped Bedsheet Set',
+      category: 'bedsheets',
+      price: 295,
+      badge: 'Value',
+      badgeClass: '',
+      colors: [
+        { name: 'Grey Stripe', value: '#9aa0a6' },
+        { name: 'Blue Stripe', value: '#6f9fc6' },
+        { name: 'Beige Stripe', value: '#d8c4a8' }
+      ],
+      sizes: ['Single', 'Double', 'Queen', 'King'],
+      image: 'https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=1200&auto=format&fit=crop',
+      description: 'Simple striped bedsheets that look neat and stylish. A great everyday choice at a friendly price.'
+    },
+    {
       id: 'ad-002',
       name: 'Kesi Midi Dress',
       category: 'work',

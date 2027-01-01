@@ -776,16 +776,21 @@ async function bootstrap() {
     }
     console.log(`Seeded ${seed.length} products.`);
   } else {
-    // Ensure featured bedsheet items exist / are updated (safe catalog refresh for these IDs)
-    const featuredIds = ['ad-001', 'ad-009', 'ad-010'];
-    for (const p of seed.filter(x => featuredIds.includes(x.id))) {
+    // Add any missing catalog items (keeps existing/admin-edited products intact)
+    for (const p of seed) {
       await db.query(
         `INSERT INTO products (id, name, category, price, badge, badge_class, sizes, colors, image, description)
          VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10)
-         ON CONFLICT (id) DO UPDATE SET
-           name = EXCLUDED.name, category = EXCLUDED.category, price = EXCLUDED.price,
-           badge = EXCLUDED.badge, badge_class = EXCLUDED.badge_class, sizes = EXCLUDED.sizes,
-           colors = EXCLUDED.colors, image = EXCLUDED.image, description = EXCLUDED.description`,
+         ON CONFLICT (id) DO NOTHING`,
+        [p.id, p.name, p.category, p.price, p.badge, p.badgeClass, JSON.stringify(p.sizes), JSON.stringify(p.colors), p.image, p.description]
+      );
+    }
+    // Refresh the featured bedsheet sample so the renamed item is up to date
+    for (const p of seed.filter(x => ['ad-001','ad-009','ad-010'].includes(x.id))) {
+      await db.query(
+        `UPDATE products SET name=$2, category=$3, price=$4, badge=$5, badge_class=$6, sizes=$7::jsonb,
+         colors=$8::jsonb, image=$9, description=$10
+         WHERE id=$1`,
         [p.id, p.name, p.category, p.price, p.badge, p.badgeClass, JSON.stringify(p.sizes), JSON.stringify(p.colors), p.image, p.description]
       );
     }
