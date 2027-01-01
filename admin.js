@@ -63,7 +63,7 @@
   async function loadProducts() {
     var data = await auth.api('/api/admin/products');
     $('productsContainer').innerHTML = '<table class="data-table"><thead><tr>' +
-      '<th>ID</th><th>Dress</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead><tbody>' +
+      '<th>ID</th><th>Product</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead><tbody>' +
       data.products.map(function (p) {
         return '<tr><td>' + auth.escapeHtml(p.id) + '</td><td><strong>' + auth.escapeHtml(p.name) + '</strong>' +
           '<br><span class="order-meta">' + auth.escapeHtml((p.sizes || []).join(', ')) + '</span></td>' +
@@ -98,9 +98,9 @@
     for (var j = 0; j < dels.length; j++) {
       dels[j].addEventListener('click', function () {
         var id = this.getAttribute('data-del-prod');
-        if (!confirm('Delete dress ' + id + '?')) return;
+        if (!confirm('Delete product ' + id + '?')) return;
         auth.api('/api/admin/products/' + encodeURIComponent(id), { method: 'DELETE' })
-          .then(function () { alertBox('Dress deleted. It will disappear from the store after refresh.', 'success'); loadProducts(); })
+          .then(function () { alertBox('Product deleted. It will disappear from the store after refresh.', 'success'); loadProducts(); })
           .catch(function (e) { alertBox(e.message); });
       });
     }
@@ -164,7 +164,7 @@
         method: isEdit ? 'PUT' : 'POST',
         body: payload
       });
-      alertBox('Dress saved.', 'success');
+      alertBox('Product saved.', 'success');
       $('productForm').style.display = 'none';
       resetProductForm();
       loadProducts();

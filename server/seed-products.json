@@ -1,33 +1,107 @@
 [
   {
     "id": "ad-001",
-    "name": "Ama Wrap Dress",
-    "category": "casual",
+    "name": "Premium Colorful Bedsheets",
+    "category": "bedsheets",
     "price": 320,
     "badge": "Bestseller",
     "badgeClass": "",
     "colors": [
       {
-        "name": "Terracotta",
-        "value": "#b86a4f"
+        "name": "Teal",
+        "value": "#2f8f8b"
       },
       {
-        "name": "Olive",
-        "value": "#7a7a5a"
+        "name": "Rose",
+        "value": "#d86c8a"
+      },
+      {
+        "name": "Gold",
+        "value": "#d6a84f"
       },
       {
         "name": "Navy",
         "value": "#2f3a4a"
+      },
+      {
+        "name": "Lavender",
+        "value": "#9b8bc4"
+      },
+      {
+        "name": "Cream",
+        "value": "#efe6d8"
       }
     ],
     "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
+      "Double",
+      "Queen",
+      "King"
     ],
-    "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1200&auto=format&fit=crop",
-    "description": "A flattering wrap silhouette with a soft waist tie and an easy drape. Perfect for brunch, outings, and everyday elegance."
+    "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop",
+    "description": "Soft, colorful premium bedsheets to brighten your bedroom. Choose your favorite color and size. More colors and designs can be added by the store."
+  },
+  {
+    "id": "ad-009",
+    "name": "Floral Bedsheet Set",
+    "category": "bedsheets",
+    "price": 350,
+    "badge": "New",
+    "badgeClass": "badge-accent",
+    "colors": [
+      {
+        "name": "Blue Floral",
+        "value": "#5b8fd6"
+      },
+      {
+        "name": "Pink Floral",
+        "value": "#e39ab7"
+      },
+      {
+        "name": "Green Floral",
+        "value": "#7aa36a"
+      }
+    ],
+    "sizes": [
+      "Double",
+      "Queen",
+      "King"
+    ],
+    "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1200&auto=format&fit=crop",
+    "description": "A beautiful floral bedsheet set with a smooth feel and vibrant colors. Perfect for a fresh, cozy bedroom look."
+  },
+  {
+    "id": "ad-010",
+    "name": "Plain Luxury Bedsheet",
+    "category": "bedsheets",
+    "price": 280,
+    "badge": "Popular",
+    "badgeClass": "",
+    "colors": [
+      {
+        "name": "White",
+        "value": "#f3f0ea"
+      },
+      {
+        "name": "Grey",
+        "value": "#9a9a9a"
+      },
+      {
+        "name": "Beige",
+        "value": "#d8c4a8"
+      },
+      {
+        "name": "Blue",
+        "value": "#7ea6c9"
+      }
+    ],
+    "sizes": [
+      "Single",
+      "Double",
+      "Queen",
+      "King"
+    ],
+    "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=1200&auto=format&fit=crop",
+    "description": "Classic plain bedsheets in rich colors. Comfortable, neat, and easy to style in any room."
   },
   {
     "id": "ad-002",

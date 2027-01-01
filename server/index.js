@@ -764,9 +764,9 @@ async function bootstrap() {
     }
   }
 
+  const seed = require('./seed-products.json');
   const count = await db.query('SELECT COUNT(*)::int AS c FROM products');
   if (count.rows[0].c === 0) {
-    const seed = require('./seed-products.json');
     for (const p of seed) {
       await db.query(
         `INSERT INTO products (id, name, category, price, badge, badge_class, sizes, colors, image, description)
@@ -775,6 +775,20 @@ async function bootstrap() {
       );
     }
     console.log(`Seeded ${seed.length} products.`);
+  } else {
+    // Ensure featured bedsheet items exist / are updated (safe catalog refresh for these IDs)
+    const featuredIds = ['ad-001', 'ad-009', 'ad-010'];
+    for (const p of seed.filter(x => featuredIds.includes(x.id))) {
+      await db.query(
+        `INSERT INTO products (id, name, category, price, badge, badge_class, sizes, colors, image, description)
+         VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10)
+         ON CONFLICT (id) DO UPDATE SET
+           name = EXCLUDED.name, category = EXCLUDED.category, price = EXCLUDED.price,
+           badge = EXCLUDED.badge, badge_class = EXCLUDED.badge_class, sizes = EXCLUDED.sizes,
+           colors = EXCLUDED.colors, image = EXCLUDED.image, description = EXCLUDED.description`,
+        [p.id, p.name, p.category, p.price, p.badge, p.badgeClass, JSON.stringify(p.sizes), JSON.stringify(p.colors), p.image, p.description]
+      );
+    }
   }
 
   // Periodic cleanup of expired sessions/challenges/tokens

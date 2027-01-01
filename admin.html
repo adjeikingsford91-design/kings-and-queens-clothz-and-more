@@ -34,11 +34,11 @@
       <div id="adminContent" style="display:none">
         <p class="auth-eyebrow">Store Management</p>
         <h1 class="auth-title">Admin dashboard</h1>
-        <p class="auth-subtitle">Manage orders, verify Mobile Money payments, and update your dress catalog.</p>
+        <p class="auth-subtitle">Manage orders, verify Mobile Money payments, and update your product catalog (dresses, bedsheets & more).</p>
 
         <div class="tabs" role="tablist">
           <button class="tab-btn active" type="button" data-admin-tab="orders">Orders</button>
-          <button class="tab-btn" type="button" data-admin-tab="products">Dresses</button>
+          <button class="tab-btn" type="button" data-admin-tab="products">Products</button>
           <button class="tab-btn" type="button" data-admin-tab="customers">Customers</button>
         </div>
 
@@ -65,19 +65,19 @@
 
         <section class="panel" id="adminProductsPanel" style="display:none">
           <div class="panel-header">
-            <h2 class="panel-title">Dress catalog</h2>
-            <button class="account-link" type="button" id="toggleProductForm">+ Add dress</button>
+            <h2 class="panel-title">Product catalog</h2>
+            <button class="account-link" type="button" id="toggleProductForm">+ Add product</button>
           </div>
           <form id="productForm" novalidate style="display:none;margin-bottom:24px;padding:20px;background:var(--paper);border-radius:var(--radius-md)">
             <input type="hidden" id="prodEditMode" value="new">
             <div class="form-row">
               <div class="form-field"><label for="prodId">Product ID (e.g. kq-009)</label><input id="prodId" required></div>
-              <div class="form-field"><label for="prodName">Dress name</label><input id="prodName" required></div>
+              <div class="form-field"><label for="prodName">Product name</label><input id="prodName" required></div>
             </div>
             <div class="form-row">
               <div class="form-field">
                 <label for="prodCategory">Category</label>
-                <select id="prodCategory"><option value="casual">Casual</option><option value="work">Work</option><option value="evening">Evening</option><option value="maxi">Maxi</option></select>
+                <select id="prodCategory"><option value="bedsheets">Bedsheets</option><option value="casual">Casual</option><option value="work">Work</option><option value="evening">Evening</option><option value="maxi">Maxi</option></select>
               </div>
               <div class="form-field"><label for="prodPrice">Price (GHS)</label><input id="prodPrice" type="number" min="1" step="1" required></div>
             </div>
@@ -89,10 +89,10 @@
               <div class="form-field"><label for="prodBadgeClass">Badge style</label><select id="prodBadgeClass"><option value="">Default</option><option value="badge-accent">Accent</option></select></div>
             </div>
             <div class="form-field"><label for="prodDescription">Description</label><textarea id="prodDescription" rows="3"></textarea></div>
-            <button class="auth-btn" type="submit" id="prodSubmit" style="width:auto;min-width:180px">Save dress</button>
+            <button class="auth-btn" type="submit" id="prodSubmit" style="width:auto;min-width:180px">Save product</button>
             <button class="auth-btn secondary" type="button" id="prodCancel" style="width:auto;margin-left:8px">Cancel</button>
           </form>
-          <div class="table-scroll" id="productsContainer"><p class="empty-state">Loading dresses...</p></div>
+          <div class="table-scroll" id="productsContainer"><p class="empty-state">Loading products...</p></div>
         </section>
 
         <section class="panel" id="adminCustomersPanel" style="display:none">

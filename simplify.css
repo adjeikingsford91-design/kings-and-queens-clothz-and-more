@@ -406,3 +406,18 @@
   .l-footer-main { grid-template-columns: 1fr; }
   .l-footer-brand { grid-column: span 1; }
 }
+
+/* Product name as clickable link */
+.product-name-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+}
+.product-name-link:hover,
+.product-name-link:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+.product-category { text-transform: capitalize; }
