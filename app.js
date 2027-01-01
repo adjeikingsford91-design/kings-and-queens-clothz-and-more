@@ -102,7 +102,7 @@
     },
     {
         "id": "ad-002",
-        "name": "Floral Colorful Bedsheet Set",
+        "name": "Floral Colorful Duvet Set",
         "category": "bedsheets",
         "price": 340,
         "badge": "New",
@@ -131,7 +131,7 @@
             "King"
         ],
         "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1200&auto=format&fit=crop",
-        "description": "A beautiful floral bedsheet set with a smooth feel and vibrant colors. Perfect for a fresh, cozy bedroom look."
+        "description": "A beautiful floral duvet set with a smooth feel and vibrant colors. Perfect for a fresh, cozy bedroom look."
     },
     {
         "id": "ad-010",
