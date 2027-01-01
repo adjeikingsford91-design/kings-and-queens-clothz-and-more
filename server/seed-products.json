@@ -42,23 +42,31 @@
   },
   {
     "id": "ad-009",
-    "name": "Floral Bedsheet Set",
+    "name": "Plain Bedsheet Set",
     "category": "bedsheets",
     "price": 350,
     "badge": "New",
     "badgeClass": "badge-accent",
     "colors": [
       {
-        "name": "Blue Floral",
-        "value": "#5b8fd6"
+        "name": "White",
+        "value": "#f3f0ea"
       },
       {
-        "name": "Pink Floral",
-        "value": "#e39ab7"
+        "name": "Cream",
+        "value": "#efe6d8"
       },
       {
-        "name": "Green Floral",
-        "value": "#7aa36a"
+        "name": "Grey",
+        "value": "#b8b8b8"
+      },
+      {
+        "name": "Sky Blue",
+        "value": "#9ec5e8"
+      },
+      {
+        "name": "Peach",
+        "value": "#efc3b2"
       }
     ],
     "sizes": [
@@ -66,8 +74,8 @@
       "Queen",
       "King"
     ],
-    "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1200&auto=format&fit=crop",
-    "description": "A beautiful floral bedsheet set with a smooth feel and vibrant colors. Perfect for a fresh, cozy bedroom look."
+    "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=1200&auto=format&fit=crop",
+    "description": "Simple plain bedsheets in beautiful solid colors. Soft, neat, and perfect for any bedroom."
   },
   {
     "id": "ad-010",
