@@ -3,12 +3,14 @@
   'use strict';
 
   var SLIDES = [
-    { label: 'Bestseller', title: 'Colorful Bedsheets', price: 'GHS 320', text: 'Bright, soft & cozy for your bedroom' },
-    { label: 'Popular',    title: 'Plain Bedsheets',    price: 'GHS 280', text: 'Simple solid colors, many options' },
-    { label: 'Comfort',    title: 'Soft Pillows',       price: 'From GHS 120', text: 'Rest easy every night' },
-    { label: 'Relaxed',    title: 'Comfy Dresses',      price: 'From GHS 230', text: 'Easy fit for home and outings' },
-    { label: 'Night Time', title: 'Night Wear',         price: 'From GHS 220', text: 'Soft sleepwear for a good rest' },
-    { label: 'Essentials', title: 'Soft Towels',        price: 'From GHS 150', text: 'Absorbent and gentle on skin' }
+    { label: 'Bestseller', title: "Premium Colorful Bedsheets", price: 'GHS 320', text: "Bright, soft & cozy for your bedroom" },
+    { label: 'Popular', title: "Plain Bedsheets", price: 'GHS 280', text: "Simple solid colors, many options" },
+    { label: 'Comfort', title: "Premium Colorful Pillows", price: 'GHS 120', text: "Soft pillows for a comfortable sleep" },
+    { label: 'New', title: "Floral Colorful Duvet Set", price: 'GHS 340', text: "Fresh floral style for a cozy bedroom" },
+    { label: 'Comfy', title: "Soft Home Comfy Dress", price: 'GHS 230', text: "Easy fit for home and outings" },
+    { label: 'Night Wear', title: "Night Wear Set", price: 'GHS 220', text: "Soft sleepwear for a good rest" },
+    { label: 'Essentials', title: "Soft Bath Towel", price: 'GHS 150', text: "Absorbent and gentle on skin" },
+    { label: 'Cozy', title: "Cozy Sleepwear Set", price: 'GHS 240', text: "Light, soft, and perfect for bedtime" }
   ];
   var INTERVAL_MS = 5500;
 
@@ -61,8 +63,9 @@
     var s = SLIDES[current];
 
     for (var i = 0; i < slides.length; i++) slides[i].classList.toggle('is-active', i === current);
-    for (var j = 0; j < bgSlides.length; j++) bgSlides[j].classList.toggle('is-active', j === current % bgSlides.length);
-    // Background layers are 1:1 with the hero card slides (including the original hero photo).
+    // Show a different product image in the background for variety (all from items on the page)
+    var bgIndex = (current + 1) % bgSlides.length;
+    for (var j = 0; j < bgSlides.length; j++) bgSlides[j].classList.toggle('is-active', j === bgIndex);
 
     if (dotsWrap) {
       var dots = dotsWrap.querySelectorAll('.hero-dot');
