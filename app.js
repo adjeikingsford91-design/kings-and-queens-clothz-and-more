@@ -78,40 +78,56 @@
       image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop',
       description: 'Soft, colorful premium bedsheets to brighten your bedroom. Choose your favorite color and size. More colors and designs can be added by the store.'
     },
-    {
-      id: 'ad-009',
-      name: 'Plain Bedsheet Set',
-      category: 'bedsheets',
-      price: 350,
-      badge: 'New',
-      badgeClass: 'badge-accent',
-      colors: [
-        { name: 'White', value: '#f3f0ea' },
-        { name: 'Cream', value: '#efe6d8' },
-        { name: 'Grey', value: '#b8b8b8' },
-        { name: 'Sky Blue', value: '#9ec5e8' },
-        { name: 'Peach', value: '#efc3b2' }
+
+        {
+      "id": "ad-010",
+      "name": "Plain Bedsheets",
+      "category": "bedsheets",
+      "price": 280,
+      "badge": "Popular",
+      "badgeClass": "",
+      "colors": [
+        {
+          "name": "White",
+          "value": "#f3f0ea"
+        },
+        {
+          "name": "Cream",
+          "value": "#efe6d8"
+        },
+        {
+          "name": "Grey",
+          "value": "#b8b8b8"
+        },
+        {
+          "name": "Sky Blue",
+          "value": "#9ec5e8"
+        },
+        {
+          "name": "Peach",
+          "value": "#efc3b2"
+        },
+        {
+          "name": "Beige",
+          "value": "#d8c4a8"
+        },
+        {
+          "name": "Blush Pink",
+          "value": "#e7b7c2"
+        },
+        {
+          "name": "Navy",
+          "value": "#2f3a4a"
+        }
       ],
-      sizes: ['Double', 'Queen', 'King'],
-      image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=1200&auto=format&fit=crop',
-      description: 'Simple plain bedsheets in beautiful solid colors. Soft, neat, and perfect for any bedroom.'
-    },
-    {
-      id: 'ad-010',
-      name: 'Plain Luxury Bedsheet',
-      category: 'bedsheets',
-      price: 280,
-      badge: 'Popular',
-      badgeClass: '',
-      colors: [
-        { name: 'White', value: '#f3f0ea' },
-        { name: 'Grey', value: '#9a9a9a' },
-        { name: 'Beige', value: '#d8c4a8' },
-        { name: 'Blue', value: '#7ea6c9' }
+      "sizes": [
+        "Single",
+        "Double",
+        "Queen",
+        "King"
       ],
-      sizes: ['Single', 'Double', 'Queen', 'King'],
-      image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=1200&auto=format&fit=crop',
-      description: 'Classic plain bedsheets in rich colors. Comfortable, neat, and easy to style in any room.'
+      "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=1200&auto=format&fit=crop",
+      "description": "Classic plain bedsheets in many beautiful solid colors. Choose your color and size. Soft, neat, and perfect for any bedroom."
     },
     {
       id: 'ad-011',
@@ -129,22 +145,7 @@
       image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?q=80&w=1200&auto=format&fit=crop',
       description: 'Cool blue patterned bedsheets that give your room a calm, fresh look. Soft feel and easy to wash.'
     },
-    {
-      id: 'ad-012',
-      name: 'Blush Pink Bedsheet Set',
-      category: 'bedsheets',
-      price: 300,
-      badge: 'Popular',
-      badgeClass: '',
-      colors: [
-        { name: 'Blush Pink', value: '#e7b7c2' },
-        { name: 'Cream', value: '#efe6d8' },
-        { name: 'Grey', value: '#b8b8b8' }
-      ],
-      sizes: ['Single', 'Double', 'Queen', 'King'],
-      image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop',
-      description: 'Beautiful blush pink bedsheets for a warm and cozy bedroom. Available in multiple sizes.'
-    },
+
     {
       id: 'ad-013',
       name: 'Green Leaf Bedsheet Set',

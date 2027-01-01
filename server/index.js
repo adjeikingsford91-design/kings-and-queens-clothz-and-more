@@ -785,8 +785,8 @@ async function bootstrap() {
         [p.id, p.name, p.category, p.price, p.badge, p.badgeClass, JSON.stringify(p.sizes), JSON.stringify(p.colors), p.image, p.description]
       );
     }
-    // Refresh the featured bedsheet sample so the renamed item is up to date
-    for (const p of seed.filter(x => ['ad-001','ad-009','ad-010'].includes(x.id))) {
+    // Refresh featured bedsheet items (renamed/merged catalog entries)
+    for (const p of seed.filter(x => ['ad-001','ad-010'].includes(x.id))) {
       await db.query(
         `UPDATE products SET name=$2, category=$3, price=$4, badge=$5, badge_class=$6, sizes=$7::jsonb,
          colors=$8::jsonb, image=$9, description=$10
@@ -794,6 +794,8 @@ async function bootstrap() {
         [p.id, p.name, p.category, p.price, p.badge, p.badgeClass, JSON.stringify(p.sizes), JSON.stringify(p.colors), p.image, p.description]
       );
     }
+    // Remove old bedsheet entries that were merged into the main plain bedsheets product
+    await db.query(`DELETE FROM products WHERE id = ANY($1::text[])`, [['ad-009','ad-012']]);
   }
 
   // Periodic cleanup of expired sessions/challenges/tokens
