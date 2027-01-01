@@ -169,39 +169,6 @@
     "description": "Soft, colorful premium pillows for a comfortable night sleep. Choose your favorite color and size."
   },
   {
-    "id": "ad-021",
-    "name": "Plain Comfort Pillow",
-    "category": "pillows",
-    "price": 100,
-    "badge": "Popular",
-    "badgeClass": "",
-    "colors": [
-      {
-        "name": "White",
-        "value": "#f5f3ef"
-      },
-      {
-        "name": "Cream",
-        "value": "#efe6d8"
-      },
-      {
-        "name": "Grey",
-        "value": "#b8b8b8"
-      },
-      {
-        "name": "Navy",
-        "value": "#2f3a4a"
-      }
-    ],
-    "sizes": [
-      "Standard",
-      "Queen",
-      "King"
-    ],
-    "image": "https://images.unsplash.com/photo-1631049552057-403cdb8f0658?q=80&w=1200&auto=format&fit=crop",
-    "description": "Simple plain pillow in solid colors. Soft support and a neat look for any bedroom."
-  },
-  {
     "id": "ad-022",
     "name": "Soft Pattern Pillow",
     "category": "pillows",
@@ -229,41 +196,6 @@
     ],
     "image": "https://images.unsplash.com/photo-1592789705501-f9ae4278a9c9?q=80&w=1200&auto=format&fit=crop",
     "description": "Soft patterned pillow to add style and comfort to your bed. Choose your design and size."
-  },
-  {
-    "id": "ad-030",
-    "name": "Comfy Lounge Dress",
-    "category": "comfy-dress",
-    "price": 250,
-    "badge": "Comfy",
-    "badgeClass": "",
-    "colors": [
-      {
-        "name": "Peach",
-        "value": "#efc3b2"
-      },
-      {
-        "name": "Lilac",
-        "value": "#c7bfd6"
-      },
-      {
-        "name": "Sky Blue",
-        "value": "#9ec5e8"
-      },
-      {
-        "name": "Black",
-        "value": "#2a2a2a"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=1200&auto=format&fit=crop",
-    "description": "A relaxed, comfy dress you can wear at home or out. Easy fit, soft feel, and beautiful colors."
   },
   {
     "id": "ad-031",
@@ -299,41 +231,6 @@
     ],
     "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop",
     "description": "A soft, loose comfy dress for relaxing at home or stepping out. Easy fit and beautiful colors."
-  },
-  {
-    "id": "ad-032",
-    "name": "Relaxed Weekend Comfy Dress",
-    "category": "comfy-dress",
-    "price": 260,
-    "badge": "Popular",
-    "badgeClass": "",
-    "colors": [
-      {
-        "name": "Blue",
-        "value": "#7ea6c9"
-      },
-      {
-        "name": "Peach",
-        "value": "#efc3b2"
-      },
-      {
-        "name": "Black",
-        "value": "#2a2a2a"
-      },
-      {
-        "name": "Lilac",
-        "value": "#c7bfd6"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1200&auto=format&fit=crop",
-    "description": "A relaxed weekend dress with a comfy fit. Light, breathable, and easy to wear all day."
   },
   {
     "id": "ad-040",
@@ -402,41 +299,6 @@
     "description": "Cozy sleepwear set made for comfort. Light, soft, and perfect for bedtime."
   },
   {
-    "id": "ad-042",
-    "name": "Silky Night Wear",
-    "category": "nightwear",
-    "price": 260,
-    "badge": "Luxe",
-    "badgeClass": "",
-    "colors": [
-      {
-        "name": "Wine",
-        "value": "#7a3a4a"
-      },
-      {
-        "name": "Champagne",
-        "value": "#eadfce"
-      },
-      {
-        "name": "Black",
-        "value": "#2a2a2a"
-      },
-      {
-        "name": "Navy",
-        "value": "#2f3a4a"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "image": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?q=80&w=1200&auto=format&fit=crop",
-    "description": "Smooth silky night wear for a comfortable and elegant night rest. Soft feel on the skin."
-  },
-  {
     "id": "ad-050",
     "name": "Soft Bath Towel",
     "category": "towels",
@@ -468,69 +330,5 @@
     ],
     "image": "https://images.unsplash.com/photo-1600369672770-985fd30004eb?q=80&w=1200&auto=format&fit=crop",
     "description": "Soft, absorbent bath towel for everyday comfort. Pick your color and size."
-  },
-  {
-    "id": "ad-051",
-    "name": "Premium Hand Towel",
-    "category": "towels",
-    "price": 80,
-    "badge": "New",
-    "badgeClass": "badge-accent",
-    "colors": [
-      {
-        "name": "White",
-        "value": "#f5f3ef"
-      },
-      {
-        "name": "Cream",
-        "value": "#efe6d8"
-      },
-      {
-        "name": "Blue",
-        "value": "#7ea6c9"
-      },
-      {
-        "name": "Pink",
-        "value": "#e7b7c2"
-      }
-    ],
-    "sizes": [
-      "Small",
-      "Medium"
-    ],
-    "image": "https://images.unsplash.com/photo-1600369672770-985fd30004eb?q=80&w=1200&auto=format&fit=crop",
-    "description": "Soft hand towel, gentle and absorbent. Perfect for everyday use in beautiful colors."
-  },
-  {
-    "id": "ad-052",
-    "name": "Large Bath Towel",
-    "category": "towels",
-    "price": 180,
-    "badge": "Popular",
-    "badgeClass": "",
-    "colors": [
-      {
-        "name": "White",
-        "value": "#f5f3ef"
-      },
-      {
-        "name": "Grey",
-        "value": "#9a9a9a"
-      },
-      {
-        "name": "Brown",
-        "value": "#8a6a52"
-      },
-      {
-        "name": "Teal",
-        "value": "#2f8f8b"
-      }
-    ],
-    "sizes": [
-      "Large",
-      "Extra Large"
-    ],
-    "image": "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?q=80&w=1200&auto=format&fit=crop",
-    "description": "Large, fluffy bath towel with great absorbency. Wrap yourself in comfort after every bath."
   }
 ]
